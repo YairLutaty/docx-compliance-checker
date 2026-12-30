@@ -38,7 +38,8 @@ def test_merged_cells_appear_once_and_nested_tables_are_read():
 
 @pytest.mark.parametrize("tag, expected", [
     ("w:ins", "tracked changes"), ("w:footnoteReference", "footnotes"),
-    ("w:txbxContent", "text boxes"), ("a:blip", "images"), ("w:sdt", "content controls")])
+    ("w:txbxContent", "text boxes"), ("a:blip", "images"), ("w:sdt", "content controls"),
+    ("w:altChunk", "embedded objects")])
 def test_unsupported_content_is_reported(tag, expected):
     doc = Document()
     doc.add_paragraph("text").runs[0]._r.append(OxmlElement(tag))
@@ -50,3 +51,37 @@ def test_unsupported_content_is_reported(tag, expected):
 def test_unreadable_or_empty_documents_are_rejected(data):
     with pytest.raises(ExtractionError):
         extract_docx(data)
+
+
+@pytest.mark.parametrize("wrapper, expected", [
+    ("w:customXml", "custom XML"), ("w:smartTag", "other unsupported"), ("w:fldSimple", "other unsupported")])
+def test_text_omitted_because_of_its_wrapper_is_reported(wrapper, expected):
+    doc = Document()
+    doc.add_paragraph("Normal text.")
+    hidden = doc.add_paragraph("The maximum detection range is 50 km.")
+    element = OxmlElement(wrapper)
+    if wrapper == "w:customXml":  # around the whole paragraph, as in the review
+        hidden._p.addprevious(element)
+        element.append(hidden._p)
+    else:
+        hidden._p.append(element)
+        element.append(hidden.runs[0]._r)
+    result = extract_docx(to_bytes(doc))
+    assert [b.text for b in result.blocks] == ["Normal text."]
+    assert len(result.warnings) == 1 and expected in result.warnings[0]
+
+
+def test_hyperlink_text_is_read_without_a_warning():
+    doc = Document()
+    paragraph = doc.add_paragraph("See ")
+    link = OxmlElement("w:hyperlink")
+    link.append(paragraph.add_run("the guide")._r)
+    paragraph._p.append(link)
+    result = extract_docx(to_bytes(doc))
+    assert (result.blocks[0].text, result.warnings) == ("See the guide", [])
+
+
+def test_oversized_uncompressed_document_is_rejected(monkeypatch):
+    monkeypatch.setattr("checker.extraction.MAX_UNCOMPRESSED_BYTES", 1000)
+    with pytest.raises(ExtractionError, match="too large"):
+        extract_docx(to_bytes(build()))

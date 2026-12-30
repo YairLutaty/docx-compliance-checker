@@ -1,10 +1,14 @@
 """DOCX -> ordered text blocks with stable IDs and human-readable locations."""
 from dataclasses import dataclass, field
 from io import BytesIO
+from zipfile import BadZipFile, ZipFile
 
 from docx import Document
 from docx.oxml.ns import qn
 from docx.table import Table
+
+
+MAX_UNCOMPRESSED_BYTES = 100 * 1024 * 1024  # a small DOCX can expand enormously
 
 
 class ExtractionError(Exception):
@@ -36,8 +40,11 @@ UNSUPPORTED = {
         "w:ins", "w:del", "w:moveFrom", "w:moveTo"),
     "content controls (such as form fields or a generated table of contents)": ("w:sdt",),
     "equations": ("m:oMath",),
-    "embedded objects": ("w:object",),
+    "embedded objects": ("w:object", "w:altChunk"),
+    "custom XML sections": ("w:customXml",),
 }
+# Text is read only through these elements. Text inside anything else is reported as not examined.
+READ_THROUGH = ("w:p", "w:r", "w:hyperlink", "w:tbl", "w:tr", "w:tc", "w:body", "w:hdr", "w:ftr", "w:document")
 EXTRA_NAMESPACES = {
     "v": "urn:schemas-microsoft-com:vml",
     "m": "http://schemas.openxmlformats.org/officeDocument/2006/math",
@@ -45,6 +52,13 @@ EXTRA_NAMESPACES = {
 
 
 def extract_docx(data: bytes) -> ExtractedDocument:
+    try:
+        with ZipFile(BytesIO(data)) as archive:
+            size = sum(entry.file_size for entry in archive.infolist())
+    except (BadZipFile, ValueError, OSError):
+        raise ExtractionError("This file is not a valid DOCX document.") from None
+    if size > MAX_UNCOMPRESSED_BYTES:
+        raise ExtractionError("This document is too large when uncompressed.")
     try:
         document = Document(BytesIO(data))
         result = _extract(document)
@@ -65,9 +79,12 @@ def _extract(document) -> ExtractedDocument:
         _add_container(result, part, name)
 
     roots = [document.element.body] + [part._element for _, part in headers + footers]
+    known = {_tag(tag) for tags in UNSUPPORTED.values() for tag in tags}
     for label, tags in UNSUPPORTED.items():
         if any(next(root.iter(_tag(tag)), None) is not None for root in roots for tag in tags):
             result.warnings.append(f"Not examined: {label}.")
+    if any(_is_unread(text, known) for root in roots for text in root.iter(qn("w:t"))):
+        result.warnings.append("Not examined: text inside other unsupported structures (such as fields).")
     return result
 
 
@@ -76,6 +93,12 @@ def _tag(name: str) -> str:
     if prefix in EXTRA_NAMESPACES:
         return f"{{{EXTRA_NAMESPACES[prefix]}}}{local}"
     return qn(name)
+
+
+def _is_unread(text, known: set[str]) -> bool:
+    """True if the text sits inside a structure that is neither read nor already reported."""
+    ancestors = {ancestor.tag for ancestor in text.iterancestors()}
+    return not ancestors & known and bool(ancestors - {qn(tag) for tag in READ_THROUGH})
 
 
 def _headers_and_footers(document):

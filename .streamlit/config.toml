@@ -2,5 +2,8 @@
 address = "localhost"
 maxUploadSize = 20
 
+[client]
+showErrorDetails = "none"
+
 [browser]
 gatherUsageStats = false

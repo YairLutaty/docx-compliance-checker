@@ -12,7 +12,7 @@ document = extract_docx(Path(sys.argv[1]).read_bytes())
 for block in document.blocks:
     print(block.id, "|", block.location, "|", block.text)
 print("warnings:", document.warnings)
-for result in examine(document.blocks, sys.argv[2:], LLMClient(settings), settings.max_document_chars):
+for result in examine(document, sys.argv[2:], LLMClient(settings), settings.max_document_chars):
     print(f"\n{result.rule}\n=> {result.status.value} ({result.seconds:.1f}s, {settings.model}) {result.error}")
     for f in result.findings:
         print(f"   [{f.evidence.value}] {f.location} | {f.quote!r} | {f.explanation}")

@@ -17,7 +17,7 @@ st.set_page_config(page_title="Document compliance checker")
 settings = Settings.from_env()
 
 st.title("Document compliance checker")
-st.caption(f"Model: {settings.model} at {settings.base_url}")
+st.caption(f"Model: {settings.model} on {settings.server_name}")
 
 rules_text = st.text_area("Rules (one per line, in English)", DEFAULT_RULES, height=140)
 upload = st.file_uploader("Document (DOCX)", type=["docx"])
@@ -42,7 +42,7 @@ if st.button("Examine document", type="primary", disabled=not (document and rule
     st.session_state.pop("report", None)
     with st.status("Examining...") as progress:
         results = examine(
-            document.blocks, rules, LLMClient(settings), settings.max_document_chars,
+            document, rules, LLMClient(settings), settings.max_document_chars,
             on_rule_start=lambda i, _: progress.update(label=f"Examining rule {i + 1} of {len(rules)}..."))
         progress.update(label="Examination finished", state="complete")
     st.session_state.report = {"inputs": inputs, "file": upload.name, "results": results,
@@ -55,10 +55,12 @@ if report:
     if report["inputs"] != inputs:
         st.warning("The rules or document changed after this examination. Run it again to update the results.")
     if report["warnings"]:
-        st.warning("Some document content was not examined, so these results are incomplete.")
+        st.warning("Some document content was not examined, so these results are incomplete.\n\n"
+                   + "\n".join(f"- {warning}" for warning in report["warnings"]))
 
     show_status = {Status.VIOLATIONS: st.error, Status.NEEDS_REVIEW: st.warning,
-                   Status.NO_VIOLATIONS: st.success, Status.NOT_CHECKED: st.warning}
+                   Status.NO_VIOLATIONS: st.success, Status.NO_VIOLATIONS_PARTIAL: st.warning,
+                   Status.NOT_CHECKED: st.warning}
     for number, result in enumerate(report["results"], 1):
         with st.container(border=True):
             st.subheader(f"Rule {number}")

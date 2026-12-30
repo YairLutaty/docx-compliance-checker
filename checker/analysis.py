@@ -6,11 +6,11 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Literal, Protocol
 
-from pydantic import BaseModel, ConfigDict, ValidationError
+from pydantic import BaseModel, ConfigDict
 
-from .extraction import Block
+from .extraction import Block, ExtractedDocument
 from .llm import LLMError
-from .validation import quote_in_text
+from .validation import parse_json, quote_in_text
 
 SYSTEM_PROMPT = """\
 You are a compliance examiner. Check one document against one rule.
@@ -57,6 +57,7 @@ class Status(str, Enum):
     VIOLATIONS = "Violations found"
     NEEDS_REVIEW = "Needs review"
     NO_VIOLATIONS = "No violations found"
+    NO_VIOLATIONS_PARTIAL = "No violations found in the examined text"  # some content was not extracted
     NOT_CHECKED = "Not checked"
 
 
@@ -81,35 +82,38 @@ class Completer(Protocol):
     def complete(self, system: str, user: str, schema: dict) -> str: ...
 
 
-def examine(blocks: list[Block], rules: list[str], llm: Completer, max_document_chars: int,
+def examine(document: ExtractedDocument, rules: list[str], llm: Completer, max_document_chars: int,
             on_rule_start: Callable[[int, str], None] | None = None) -> list[RuleResult]:
     results = []
     for index, rule in enumerate(rules):
         if on_rule_start:
             on_rule_start(index, rule)
         start = time.monotonic()
-        result = _examine_rule(blocks, rule, llm, max_document_chars)
+        result = _examine_rule(document, rule, llm, max_document_chars)
         result.seconds = time.monotonic() - start
         results.append(result)
     return results
 
 
-def _examine_rule(blocks: list[Block], rule: str, llm: Completer, max_document_chars: int) -> RuleResult:
-    document = render_document(blocks)
-    if len(document) > max_document_chars:
+def _examine_rule(document: ExtractedDocument, rule: str, llm: Completer, max_document_chars: int) -> RuleResult:
+    text = render_document(document.blocks)
+    if len(text) > max_document_chars:
         return RuleResult(rule, Status.NOT_CHECKED, error=(
-            f"The document is too long to examine in full ({len(document):,} characters; "
+            f"The document is too long to examine in full ({len(text):,} characters; "
             f"the limit is {max_document_chars:,}). Nothing was examined."))
     try:
-        raw = llm.complete(SYSTEM_PROMPT, f"RULE:\n{rule}\n\nDOCUMENT:\n{document}",
+        raw = llm.complete(SYSTEM_PROMPT, f"RULE:\n{rule}\n\nDOCUMENT:\n{text}",
                            LLMExamination.model_json_schema())
-        examination = LLMExamination.model_validate_json(raw)
+        examination = LLMExamination.model_validate(parse_json(raw))
     except LLMError as error:
         return RuleResult(rule, Status.NOT_CHECKED, error=str(error))
-    except ValidationError:
+    except (ValueError, RecursionError):  # ValueError includes Pydantic's ValidationError
         return RuleResult(rule, Status.NOT_CHECKED, error="The LLM response did not have the required structure.")
-    findings = [verify(finding, blocks) for finding in examination.findings]
-    return RuleResult(rule, _status(findings), findings)
+    findings = [verify(finding, document.blocks) for finding in examination.findings]
+    status = _status(findings)
+    if status is Status.NO_VIOLATIONS and document.warnings:
+        status = Status.NO_VIOLATIONS_PARTIAL
+    return RuleResult(rule, status, findings)
 
 
 def render_document(blocks: list[Block]) -> str:
