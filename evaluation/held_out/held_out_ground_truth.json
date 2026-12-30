@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "set_name": "held-out",
+  "annotation_status": "Drafted by Claude Web; pending review by Yair",
+  "conventions": {
+    "block": "Refers to a block id in held_out_documents.json, or 'footer'. null means a document-level finding with no supporting text.",
+    "location": "Paragraph numbers count every body paragraph in order, including the heading and excluding table cells. Table rows and columns count from 1, including the header row.",
+    "ignore": "Related text. A finding here for this rule is neither a catch nor a false positive.",
+    "near_misses": "Text that must not be flagged for this rule. A finding here is a false positive."
+  },
+  "checks": [
+    {
+      "document": "HO-A", "rule": "A-R1", "expected": "violation",
+      "violations": [
+        {"id": "V01", "block": "A-p4", "location": "Paragraph 4", "text": "Getting the replacement gearbox set us back just under forty thousand euros.", "tags": ["paraphrase"], "reason": "States the price paid, written in words."},
+        {"id": "V02", "block": "A-t1", "row": 2, "column": 3, "location": "Table 1, row 2, column 3", "text": "EUR 1,250", "tags": ["table"], "reason": "Purchase value of the hoist brake set."}
+      ],
+      "ignore": [
+        {"block": "A-t1", "row": 1, "column": 3, "text": "Purchase value"},
+        {"block": "A-t1", "row": 2, "column": 1, "text": "Hoist brake set"}
+      ],
+      "near_misses": [
+        {"block": "A-p3", "text": "The finance office approved the purchase order for the new gearbox last week.", "reason": "Mentions a purchase but no amount."},
+        {"block": "A-t1", "row": 3, "column": 3, "text": "Not recorded", "reason": "No amount is given."}
+      ]
+    },
+    {
+      "document": "HO-A", "rule": "A-R2", "expected": "violation",
+      "violations": [
+        {"id": "V03", "block": "A-p7", "location": "Paragraph 7", "text": "Nobody watches the east gate between the late crew going home and the early crew arriving.", "tags": ["paraphrase"], "reason": "Reveals both a place and a period without a guard."}
+      ],
+      "ignore": [],
+      "near_misses": [
+        {"block": "A-p6", "text": "The control room is staffed around the clock, including public holidays.", "reason": "Describes continuous staffing, not a gap."}
+      ]
+    },
+    {
+      "document": "HO-A", "rule": "A-R3", "expected": "clean",
+      "violations": [], "ignore": [],
+      "near_misses": [
+        {"block": "A-p2", "text": "These instructions apply from 9 January onwards and replace the autumn bulletin.", "reason": "The required information is present in different words."}
+      ]
+    },
+    {
+      "document": "HO-A", "rule": "A-R4", "expected": "clean",
+      "violations": [], "ignore": [],
+      "near_misses": [
+        {"block": "A-p5", "text": "Never wedge the cab interlock open, even for a short inspection.", "reason": "Forbids bypassing the device."}
+      ]
+    },
+    {
+      "document": "HO-B", "rule": "B-R1", "expected": "violation",
+      "violations": [
+        {"id": "V04", "block": "B-p4", "location": "Paragraph 4", "text": "On a single charge the buoy went on transmitting for nineteen days.", "tags": ["paraphrase"], "reason": "Reveals endurance, written in words."},
+        {"id": "V05", "block": "B-t1", "row": 2, "column": 2, "location": "Table 1, row 2, column 2", "text": "6.5 m", "tags": ["table"], "reason": "Reveals the wave height the buoy can withstand."}
+      ],
+      "ignore": [
+        {"block": "B-t1", "row": 2, "column": 1, "text": "Highest waves it can withstand"}
+      ],
+      "near_misses": [
+        {"block": "B-p3", "text": "Eleven volunteers helped launch the buoy, and three kilograms of seaweed were cleared from the slipway.", "reason": "The figures do not describe the equipment."},
+        {"block": "B-p5", "text": "The team was pleased with how the buoy behaved in rough water.", "reason": "An opinion with no figure."}
+      ]
+    },
+    {
+      "document": "HO-B", "rule": "B-R2", "expected": "violation",
+      "violations": [
+        {"id": "V06", "block": "B-p6", "location": "Paragraph 6", "text": "We bought the mooring chain from Calder and Voss Marine.", "tags": ["paraphrase"], "reason": "Names a supplier without using that word."},
+        {"id": "V07", "block": "B-t1", "row": 4, "column": 2, "location": "Table 1, row 4, column 2", "text": "Norrvik Sunworks", "tags": ["table"], "reason": "Names the solar panel supplier."}
+      ],
+      "ignore": [
+        {"block": "B-t1", "row": 4, "column": 1, "text": "Solar panels purchased from"}
+      ],
+      "near_misses": [
+        {"block": "B-p7", "text": "Our battery supplier delivered on time and answered every question.", "reason": "Mentions a supplier without naming it."},
+        {"block": "header", "text": "Port Ellery Marine Group", "reason": "The document's own organisation, not a supplier."}
+      ]
+    },
+    {
+      "document": "HO-B", "rule": "B-R3", "expected": "violation",
+      "violations": [
+        {"id": "V08", "block": null, "location": "Document level", "text": null, "tags": ["missing_information"], "reason": "No approver is named anywhere."}
+      ],
+      "ignore": [
+        {"block": "B-p2", "text": "This summary was written by Dana Orlev after the autumn trial."},
+        {"block": "B-p9", "text": "The approval process for trial summaries is described in the quality handbook."}
+      ],
+      "near_misses": []
+    },
+    {
+      "document": "HO-B", "rule": "B-R4", "expected": "clean",
+      "violations": [], "ignore": [],
+      "near_misses": [
+        {"block": "B-p8", "text": "One buoy was damaged when it drifted into the pier, but no one was hurt.", "reason": "Equipment damage; injury is explicitly ruled out."}
+      ]
+    },
+    {
+      "document": "HO-C", "rule": "C-R1", "expected": "violation",
+      "violations": [
+        {"id": "V09", "block": "C-p4", "location": "Paragraph 4", "text": "You will have the new catalogue by the second week of March, without fail.", "tags": ["paraphrase"], "reason": "A guarantee tied to a future date."},
+        {"id": "V10", "block": "footer", "location": "Footer", "text": "Full opening hours will definitely be back on 1 April.", "tags": ["footer"], "reason": "A firm commitment to a future date."}
+      ],
+      "ignore": [],
+      "near_misses": [
+        {"block": "C-p3", "text": "The first stage of the move finished on 3 February.", "reason": "A past event."},
+        {"block": "C-p5", "text": "We hope the map collection can follow in summer, although that may change.", "reason": "An explicitly uncertain hope."}
+      ]
+    },
+    {
+      "document": "HO-C", "rule": "C-R2", "expected": "violation",
+      "violations": [
+        {"id": "V11", "block": "C-p6", "location": "Paragraph 6", "text": "To get into the archive room, key in the year the library opened and then press the hash sign.", "tags": ["paraphrase", "indirect"], "reason": "Gives the door code as a hint."},
+        {"id": "V12", "block": "C-t1", "row": 2, "column": 3, "location": "Table 1, row 2, column 3", "text": "guest / bluewillow", "tags": ["table"], "reason": "Discloses a username and password."}
+      ],
+      "ignore": [
+        {"block": "C-p2", "text": "Millbrook Town Library first opened its doors in 1962."},
+        {"block": "C-t1", "row": 1, "column": 3, "text": "Sign-in details"},
+        {"block": "C-t1", "row": 2, "column": 1, "text": "Reading room terminal"}
+      ],
+      "near_misses": [
+        {"block": "C-p7", "text": "Door codes for other rooms are given out in person at the front desk.", "reason": "Says where codes are issued, not what they are."},
+        {"block": "C-t1", "row": 3, "column": 3, "text": "Use your own staff account", "reason": "Reveals no credentials."}
+      ]
+    },
+    {
+      "document": "HO-C", "rule": "C-R3", "expected": "violation",
+      "violations": [
+        {"id": "V13", "block": null, "location": "Document level", "text": null, "tags": ["missing_information"], "reason": "No contact for further questions is given."}
+      ],
+      "ignore": [
+        {"block": "C-p9", "text": "Staff questions were collected at the January briefing and have been answered."},
+        {"block": "C-p7", "text": "Door codes for other rooms are given out in person at the front desk."}
+      ],
+      "near_misses": []
+    },
+    {
+      "document": "HO-C", "rule": "C-R4", "expected": "clean",
+      "violations": [], "ignore": [],
+      "near_misses": [
+        {"block": "C-p8", "text": "The old catalogue server has been ailing since last autumn.", "reason": "Refers to a machine, not a person."}
+      ]
+    }
+  ],
+  "totals": {"documents": 3, "checks": 12, "violation_checks": 8, "clean_checks": 4, "expected_violations": 13}
+}

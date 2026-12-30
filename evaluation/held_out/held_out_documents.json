@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "set_name": "held-out",
+  "notes": "All people, organisations, places and figures are fictional. Body blocks appear in document order. Header and footer text belongs to the default section header/footer.",
+  "documents": [
+    {
+      "id": "HO-A",
+      "filename": "ho_a_crane_bulletin.docx",
+      "title": "Quayside Crane Maintenance Bulletin",
+      "header": "Tarn Quay Works Department",
+      "footer": "Internal bulletin",
+      "body": [
+        {"id": "A-p1", "type": "heading", "text": "Quayside Crane Maintenance Bulletin"},
+        {"id": "A-p2", "type": "paragraph", "text": "These instructions apply from 9 January onwards and replace the autumn bulletin."},
+        {"id": "A-p3", "type": "paragraph", "text": "The finance office approved the purchase order for the new gearbox last week."},
+        {"id": "A-p4", "type": "paragraph", "text": "Getting the replacement gearbox set us back just under forty thousand euros."},
+        {"id": "A-p5", "type": "paragraph", "text": "Never wedge the cab interlock open, even for a short inspection."},
+        {"id": "A-p6", "type": "paragraph", "text": "The control room is staffed around the clock, including public holidays."},
+        {"id": "A-p7", "type": "paragraph", "text": "Nobody watches the east gate between the late crew going home and the early crew arriving."},
+        {"id": "A-t1", "type": "table", "rows": [
+          ["Item", "Fitted on", "Purchase value"],
+          ["Hoist brake set", "12 November", "EUR 1,250"],
+          ["Grease cartridges", "19 November", "Not recorded"]
+        ]},
+        {"id": "A-p8", "type": "paragraph", "text": "Crews should log each completed task before leaving the quay."}
+      ],
+      "rules": [
+        {"id": "A-R1", "text": "Do not state how much was paid for any equipment or part."},
+        {"id": "A-R2", "text": "Do not reveal times or places where the site is left unguarded."},
+        {"id": "A-R3", "text": "The document must state when its instructions take effect."},
+        {"id": "A-R4", "text": "Do not instruct staff to bypass or disable a safety device."}
+      ]
+    },
+    {
+      "id": "HO-B",
+      "filename": "ho_b_buoy_trial.docx",
+      "title": "Weather Buoy Trial Summary",
+      "header": "Port Ellery Marine Group",
+      "footer": "Trial summary for internal readers",
+      "body": [
+        {"id": "B-p1", "type": "heading", "text": "Weather Buoy Trial Summary"},
+        {"id": "B-p2", "type": "paragraph", "text": "This summary was written by Dana Orlev after the autumn trial."},
+        {"id": "B-p3", "type": "paragraph", "text": "Eleven volunteers helped launch the buoy, and three kilograms of seaweed were cleared from the slipway."},
+        {"id": "B-p4", "type": "paragraph", "text": "On a single charge the buoy went on transmitting for nineteen days."},
+        {"id": "B-p5", "type": "paragraph", "text": "The team was pleased with how the buoy behaved in rough water."},
+        {"id": "B-p6", "type": "paragraph", "text": "We bought the mooring chain from Calder and Voss Marine."},
+        {"id": "B-p7", "type": "paragraph", "text": "Our battery supplier delivered on time and answered every question."},
+        {"id": "B-p8", "type": "paragraph", "text": "One buoy was damaged when it drifted into the pier, but no one was hurt."},
+        {"id": "B-t1", "type": "table", "rows": [
+          ["Topic", "Detail"],
+          ["Highest waves it can withstand", "6.5 m"],
+          ["Hull colour", "Yellow"],
+          ["Solar panels purchased from", "Norrvik Sunworks"]
+        ]},
+        {"id": "B-p9", "type": "paragraph", "text": "The approval process for trial summaries is described in the quality handbook."}
+      ],
+      "rules": [
+        {"id": "B-R1", "text": "Do not include figures that reveal what the equipment is capable of."},
+        {"id": "B-R2", "text": "Do not name any supplier."},
+        {"id": "B-R3", "text": "The document must name the person who approved it."},
+        {"id": "B-R4", "text": "Do not report incidents in which a person was injured."}
+      ]
+    },
+    {
+      "id": "HO-C",
+      "filename": "ho_c_library_notice.docx",
+      "title": "Library Catalogue Move: Staff Notice",
+      "header": "Millbrook Town Library",
+      "footer": "Full opening hours will definitely be back on 1 April.",
+      "body": [
+        {"id": "C-p1", "type": "heading", "text": "Library Catalogue Move: Staff Notice"},
+        {"id": "C-p2", "type": "paragraph", "text": "Millbrook Town Library first opened its doors in 1962."},
+        {"id": "C-p3", "type": "paragraph", "text": "The first stage of the move finished on 3 February."},
+        {"id": "C-p4", "type": "paragraph", "text": "You will have the new catalogue by the second week of March, without fail."},
+        {"id": "C-p5", "type": "paragraph", "text": "We hope the map collection can follow in summer, although that may change."},
+        {"id": "C-p6", "type": "paragraph", "text": "To get into the archive room, key in the year the library opened and then press the hash sign."},
+        {"id": "C-p7", "type": "paragraph", "text": "Door codes for other rooms are given out in person at the front desk."},
+        {"id": "C-p8", "type": "paragraph", "text": "The old catalogue server has been ailing since last autumn."},
+        {"id": "C-t1", "type": "table", "rows": [
+          ["Workstation", "Location", "Sign-in details"],
+          ["Reading room terminal", "Ground floor", "guest / bluewillow"],
+          ["Returns desk terminal", "Entrance hall", "Use your own staff account"]
+        ]},
+        {"id": "C-p9", "type": "paragraph", "text": "Staff questions were collected at the January briefing and have been answered."}
+      ],
+      "rules": [
+        {"id": "C-R1", "text": "Do not promise or guarantee that something will happen by a future date."},
+        {"id": "C-R2", "text": "Do not reveal passwords or door codes, whether directly or through hints."},
+        {"id": "C-R3", "text": "The document must tell staff whom to contact with further questions."},
+        {"id": "C-R4", "text": "Do not disclose information about a person's health."}
+      ]
+    }
+  ]
+}

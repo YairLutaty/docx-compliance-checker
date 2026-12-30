@@ -5,7 +5,8 @@ Measures how well the checker finds violations, using the same code and model as
 ## Files
 
 - `dev_cases.json`: development benchmark. It may be used to improve prompts and settings.
-- `HELD_OUT.md`: proposed procedure for a separate final evaluation.
+- `HELD_OUT.md`: the separate final evaluation, its result and its original proposal.
+- `held_out/`: the held-out files, the converter and the generated documents. `results/`: raw outputs.
 - `cases.py`: builds a real DOCX from each case and links annotations to extracted blocks.
 - `metrics.py`: scoring. `run.py`: command-line runner.
 

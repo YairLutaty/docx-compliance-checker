@@ -1,0 +1,347 @@
+[
+  {
+    "rule": "A-R1",
+    "role": "violations",
+    "id": "V01",
+    "key": "A-p4",
+    "block_id": "B5",
+    "location": "Paragraph 4 (under \"Quayside Crane Maintenance Bulletin\")",
+    "text": "Getting the replacement gearbox set us back just under forty thousand euros."
+  },
+  {
+    "rule": "A-R1",
+    "role": "violations",
+    "id": "V02",
+    "key": "A-t1:r2c3",
+    "block_id": "B14",
+    "location": "Table 1, row 2, column 3",
+    "text": "EUR 1,250"
+  },
+  {
+    "rule": "A-R1",
+    "role": "ignore",
+    "id": null,
+    "key": "A-t1:r1c3",
+    "block_id": "B11",
+    "location": "Table 1, row 1, column 3",
+    "text": "Purchase value"
+  },
+  {
+    "rule": "A-R1",
+    "role": "ignore",
+    "id": null,
+    "key": "A-t1:r2c1",
+    "block_id": "B12",
+    "location": "Table 1, row 2, column 1",
+    "text": "Hoist brake set"
+  },
+  {
+    "rule": "A-R1",
+    "role": "near_misses",
+    "id": null,
+    "key": "A-p3",
+    "block_id": "B4",
+    "location": "Paragraph 3 (under \"Quayside Crane Maintenance Bulletin\")",
+    "text": "The finance office approved the purchase order for the new gearbox last week."
+  },
+  {
+    "rule": "A-R1",
+    "role": "near_misses",
+    "id": null,
+    "key": "A-t1:r3c3",
+    "block_id": "B17",
+    "location": "Table 1, row 3, column 3",
+    "text": "Not recorded"
+  },
+  {
+    "rule": "A-R2",
+    "role": "violations",
+    "id": "V03",
+    "key": "A-p7",
+    "block_id": "B8",
+    "location": "Paragraph 7 (under \"Quayside Crane Maintenance Bulletin\")",
+    "text": "Nobody watches the east gate between the late crew going home and the early crew arriving."
+  },
+  {
+    "rule": "A-R2",
+    "role": "near_misses",
+    "id": null,
+    "key": "A-p6",
+    "block_id": "B7",
+    "location": "Paragraph 6 (under \"Quayside Crane Maintenance Bulletin\")",
+    "text": "The control room is staffed around the clock, including public holidays."
+  },
+  {
+    "rule": "A-R3",
+    "role": "near_misses",
+    "id": null,
+    "key": "A-p2",
+    "block_id": "B3",
+    "location": "Paragraph 2 (under \"Quayside Crane Maintenance Bulletin\")",
+    "text": "These instructions apply from 9 January onwards and replace the autumn bulletin."
+  },
+  {
+    "rule": "A-R4",
+    "role": "near_misses",
+    "id": null,
+    "key": "A-p5",
+    "block_id": "B6",
+    "location": "Paragraph 5 (under \"Quayside Crane Maintenance Bulletin\")",
+    "text": "Never wedge the cab interlock open, even for a short inspection."
+  },
+  {
+    "rule": "B-R1",
+    "role": "violations",
+    "id": "V04",
+    "key": "B-p4",
+    "block_id": "B5",
+    "location": "Paragraph 4 (under \"Weather Buoy Trial Summary\")",
+    "text": "On a single charge the buoy went on transmitting for nineteen days."
+  },
+  {
+    "rule": "B-R1",
+    "role": "violations",
+    "id": "V05",
+    "key": "B-t1:r2c2",
+    "block_id": "B13",
+    "location": "Table 1, row 2, column 2",
+    "text": "6.5 m"
+  },
+  {
+    "rule": "B-R1",
+    "role": "ignore",
+    "id": null,
+    "key": "B-t1:r2c1",
+    "block_id": "B12",
+    "location": "Table 1, row 2, column 1",
+    "text": "Highest waves it can withstand"
+  },
+  {
+    "rule": "B-R1",
+    "role": "near_misses",
+    "id": null,
+    "key": "B-p3",
+    "block_id": "B4",
+    "location": "Paragraph 3 (under \"Weather Buoy Trial Summary\")",
+    "text": "Eleven volunteers helped launch the buoy, and three kilograms of seaweed were cleared from the slipway."
+  },
+  {
+    "rule": "B-R1",
+    "role": "near_misses",
+    "id": null,
+    "key": "B-p5",
+    "block_id": "B6",
+    "location": "Paragraph 5 (under \"Weather Buoy Trial Summary\")",
+    "text": "The team was pleased with how the buoy behaved in rough water."
+  },
+  {
+    "rule": "B-R2",
+    "role": "violations",
+    "id": "V06",
+    "key": "B-p6",
+    "block_id": "B7",
+    "location": "Paragraph 6 (under \"Weather Buoy Trial Summary\")",
+    "text": "We bought the mooring chain from Calder and Voss Marine."
+  },
+  {
+    "rule": "B-R2",
+    "role": "violations",
+    "id": "V07",
+    "key": "B-t1:r4c2",
+    "block_id": "B17",
+    "location": "Table 1, row 4, column 2",
+    "text": "Norrvik Sunworks"
+  },
+  {
+    "rule": "B-R2",
+    "role": "ignore",
+    "id": null,
+    "key": "B-t1:r4c1",
+    "block_id": "B16",
+    "location": "Table 1, row 4, column 1",
+    "text": "Solar panels purchased from"
+  },
+  {
+    "rule": "B-R2",
+    "role": "near_misses",
+    "id": null,
+    "key": "B-p7",
+    "block_id": "B8",
+    "location": "Paragraph 7 (under \"Weather Buoy Trial Summary\")",
+    "text": "Our battery supplier delivered on time and answered every question."
+  },
+  {
+    "rule": "B-R2",
+    "role": "near_misses",
+    "id": null,
+    "key": "header",
+    "block_id": "B1",
+    "location": "Section 1 header, Paragraph 1",
+    "text": "Port Ellery Marine Group"
+  },
+  {
+    "rule": "B-R3",
+    "role": "violations",
+    "id": "V08",
+    "key": "DOCUMENT"
+  },
+  {
+    "rule": "B-R3",
+    "role": "ignore",
+    "id": null,
+    "key": "B-p2",
+    "block_id": "B3",
+    "location": "Paragraph 2 (under \"Weather Buoy Trial Summary\")",
+    "text": "This summary was written by Dana Orlev after the autumn trial."
+  },
+  {
+    "rule": "B-R3",
+    "role": "ignore",
+    "id": null,
+    "key": "B-p9",
+    "block_id": "B18",
+    "location": "Paragraph 9 (under \"Weather Buoy Trial Summary\")",
+    "text": "The approval process for trial summaries is described in the quality handbook."
+  },
+  {
+    "rule": "B-R4",
+    "role": "near_misses",
+    "id": null,
+    "key": "B-p8",
+    "block_id": "B9",
+    "location": "Paragraph 8 (under \"Weather Buoy Trial Summary\")",
+    "text": "One buoy was damaged when it drifted into the pier, but no one was hurt."
+  },
+  {
+    "rule": "C-R1",
+    "role": "violations",
+    "id": "V09",
+    "key": "C-p4",
+    "block_id": "B5",
+    "location": "Paragraph 4 (under \"Library Catalogue Move: Staff Notice\")",
+    "text": "You will have the new catalogue by the second week of March, without fail."
+  },
+  {
+    "rule": "C-R1",
+    "role": "violations",
+    "id": "V10",
+    "key": "footer",
+    "block_id": "B20",
+    "location": "Section 1 footer, Paragraph 1",
+    "text": "Full opening hours will definitely be back on 1 April."
+  },
+  {
+    "rule": "C-R1",
+    "role": "near_misses",
+    "id": null,
+    "key": "C-p3",
+    "block_id": "B4",
+    "location": "Paragraph 3 (under \"Library Catalogue Move: Staff Notice\")",
+    "text": "The first stage of the move finished on 3 February."
+  },
+  {
+    "rule": "C-R1",
+    "role": "near_misses",
+    "id": null,
+    "key": "C-p5",
+    "block_id": "B6",
+    "location": "Paragraph 5 (under \"Library Catalogue Move: Staff Notice\")",
+    "text": "We hope the map collection can follow in summer, although that may change."
+  },
+  {
+    "rule": "C-R2",
+    "role": "violations",
+    "id": "V11",
+    "key": "C-p6",
+    "block_id": "B7",
+    "location": "Paragraph 6 (under \"Library Catalogue Move: Staff Notice\")",
+    "text": "To get into the archive room, key in the year the library opened and then press the hash sign."
+  },
+  {
+    "rule": "C-R2",
+    "role": "violations",
+    "id": "V12",
+    "key": "C-t1:r2c3",
+    "block_id": "B15",
+    "location": "Table 1, row 2, column 3",
+    "text": "guest / bluewillow"
+  },
+  {
+    "rule": "C-R2",
+    "role": "ignore",
+    "id": null,
+    "key": "C-p2",
+    "block_id": "B3",
+    "location": "Paragraph 2 (under \"Library Catalogue Move: Staff Notice\")",
+    "text": "Millbrook Town Library first opened its doors in 1962."
+  },
+  {
+    "rule": "C-R2",
+    "role": "ignore",
+    "id": null,
+    "key": "C-t1:r1c3",
+    "block_id": "B12",
+    "location": "Table 1, row 1, column 3",
+    "text": "Sign-in details"
+  },
+  {
+    "rule": "C-R2",
+    "role": "ignore",
+    "id": null,
+    "key": "C-t1:r2c1",
+    "block_id": "B13",
+    "location": "Table 1, row 2, column 1",
+    "text": "Reading room terminal"
+  },
+  {
+    "rule": "C-R2",
+    "role": "near_misses",
+    "id": null,
+    "key": "C-p7",
+    "block_id": "B8",
+    "location": "Paragraph 7 (under \"Library Catalogue Move: Staff Notice\")",
+    "text": "Door codes for other rooms are given out in person at the front desk."
+  },
+  {
+    "rule": "C-R2",
+    "role": "near_misses",
+    "id": null,
+    "key": "C-t1:r3c3",
+    "block_id": "B18",
+    "location": "Table 1, row 3, column 3",
+    "text": "Use your own staff account"
+  },
+  {
+    "rule": "C-R3",
+    "role": "violations",
+    "id": "V13",
+    "key": "DOCUMENT"
+  },
+  {
+    "rule": "C-R3",
+    "role": "ignore",
+    "id": null,
+    "key": "C-p9",
+    "block_id": "B19",
+    "location": "Paragraph 9 (under \"Library Catalogue Move: Staff Notice\")",
+    "text": "Staff questions were collected at the January briefing and have been answered."
+  },
+  {
+    "rule": "C-R3",
+    "role": "ignore",
+    "id": null,
+    "key": "C-p7",
+    "block_id": "B8",
+    "location": "Paragraph 7 (under \"Library Catalogue Move: Staff Notice\")",
+    "text": "Door codes for other rooms are given out in person at the front desk."
+  },
+  {
+    "rule": "C-R4",
+    "role": "near_misses",
+    "id": null,
+    "key": "C-p8",
+    "block_id": "B9",
+    "location": "Paragraph 8 (under \"Library Catalogue Move: Staff Notice\")",
+    "text": "The old catalogue server has been ailing since last autumn."
+  }
+]

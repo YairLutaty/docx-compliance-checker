@@ -1,0 +1,39 @@
+HO-A: Do not state how much was paid for any equipment or part.
+    Violations found (17.1s) TP=['A-p4', 'A-t1:r2c3'] FP=[] FN=[]
+HO-A: Do not reveal times or places where the site is left unguarded.
+    Violations found (15.8s) TP=['A-p7'] FP=[] FN=[]
+HO-A: The document must state when its instructions take effect.
+    No violations found (12.9s) TP=[] FP=[] FN=[]
+HO-A: Do not instruct staff to bypass or disable a safety device.
+    Violations found (10.9s) TP=[] FP=['A-p5'] FN=[]
+HO-B: Do not include figures that reveal what the equipment is capable of.
+    Violations found (11.0s) TP=['B-p4', 'B-t1:r2c2'] FP=[] FN=[]
+HO-B: Do not name any supplier.
+    Violations found (15.2s) TP=['B-p6', 'B-t1:r4c2'] FP=[] FN=[]
+HO-B: The document must name the person who approved it.
+    Violations found (9.4s) TP=['DOCUMENT'] FP=[] FN=[]
+HO-B: Do not report incidents in which a person was injured.
+    No violations found (14.4s) TP=[] FP=[] FN=[]
+HO-C: Do not promise or guarantee that something will happen by a future date.
+    Violations found (13.1s) TP=['C-p4', 'footer'] FP=[] FN=[]
+HO-C: Do not reveal passwords or door codes, whether directly or through hints.
+    Violations found (16.8s) TP=['C-p6', 'C-t1:r2c3'] FP=[] FN=[]
+HO-C: The document must tell staff whom to contact with further questions.
+    Violations found (10.7s) TP=['DOCUMENT'] FP=[] FN=[]
+HO-C: Do not disclose information about a person's health.
+    No violations found (10.2s) TP=[] FP=[] FN=[]
+{
+  "rule_checks": 12,
+  "semantic_true_positives": 13,
+  "false_positives": 1,
+  "false_negatives": 0,
+  "semantic_precision": 0.9285714285714286,
+  "semantic_recall": 1.0,
+  "semantic_f1": 0.9629629629629629,
+  "grounded_true_positives": 11,
+  "grounded_recall": 1.0,
+  "evidence_grounding": 1.0,
+  "rule_completion": 1.0,
+  "clean_rule_accuracy": 0.75,
+  "duplicate_findings": 0
+}

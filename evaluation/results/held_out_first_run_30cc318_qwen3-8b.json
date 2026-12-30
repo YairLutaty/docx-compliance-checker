@@ -1,0 +1,449 @@
+{
+  "run": {
+    "started": "2026-12-30T10:30:21+00:00",
+    "cases_file": "cases.json",
+    "cases_sha256": "81ba8736b3cfc6f448ac3e8265d9ce7117b0896329c44a9350bdf066b1ec54d9",
+    "commit": "30cc318563b2aa9968a70fbedb74d7590c34dbcf",
+    "uncommitted_checker_changes": false,
+    "model": "qwen3:8b",
+    "reasoning_effort": "low",
+    "max_output_tokens": 4096
+  },
+  "summary": {
+    "rule_checks": 12,
+    "semantic_true_positives": 13,
+    "false_positives": 1,
+    "false_negatives": 0,
+    "semantic_precision": 0.9285714285714286,
+    "semantic_recall": 1.0,
+    "semantic_f1": 0.9629629629629629,
+    "grounded_true_positives": 11,
+    "grounded_recall": 1.0,
+    "evidence_grounding": 1.0,
+    "rule_completion": 1.0,
+    "clean_rule_accuracy": 0.75,
+    "duplicate_findings": 0
+  },
+  "by_category": {
+    "HO-A": {
+      "rule_checks": 4,
+      "semantic_true_positives": 3,
+      "false_positives": 1,
+      "false_negatives": 0,
+      "semantic_precision": 0.75,
+      "semantic_recall": 1.0,
+      "semantic_f1": 0.8571428571428571,
+      "grounded_true_positives": 3,
+      "grounded_recall": 1.0,
+      "evidence_grounding": 1.0,
+      "rule_completion": 1.0,
+      "clean_rule_accuracy": 0.5,
+      "duplicate_findings": 0
+    },
+    "HO-B": {
+      "rule_checks": 4,
+      "semantic_true_positives": 5,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "semantic_precision": 1.0,
+      "semantic_recall": 1.0,
+      "semantic_f1": 1.0,
+      "grounded_true_positives": 4,
+      "grounded_recall": 1.0,
+      "evidence_grounding": 1.0,
+      "rule_completion": 1.0,
+      "clean_rule_accuracy": 1.0,
+      "duplicate_findings": 0
+    },
+    "HO-C": {
+      "rule_checks": 4,
+      "semantic_true_positives": 5,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "semantic_precision": 1.0,
+      "semantic_recall": 1.0,
+      "semantic_f1": 1.0,
+      "grounded_true_positives": 4,
+      "grounded_recall": 1.0,
+      "evidence_grounding": 1.0,
+      "rule_completion": 1.0,
+      "clean_rule_accuracy": 1.0,
+      "duplicate_findings": 0
+    }
+  },
+  "details": [
+    {
+      "case": "HO-A",
+      "rule": "Do not state how much was paid for any equipment or part.",
+      "status": "Violations found",
+      "error": "",
+      "seconds": 17.1,
+      "score": {
+        "completed": true,
+        "true_positives": [
+          "A-p4",
+          "A-t1:r2c3"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "duplicates": 0,
+        "expected_quoted": 2,
+        "grounded_true_positives": [
+          "A-p4",
+          "A-t1:r2c3"
+        ],
+        "quoted_findings": 2,
+        "grounded_findings": 2,
+        "expected_clean": false
+      },
+      "findings": [
+        {
+          "evidence": "Quote verified",
+          "location": "Paragraph 4 (under \"Quayside Crane Maintenance Bulletin\")",
+          "quote": "Getting the replacement gearbox set us back just under forty thousand euros.",
+          "explanation": "This states the exact cost paid for the replacement gearbox, which is prohibited."
+        },
+        {
+          "evidence": "Quote verified",
+          "location": "Table 1, row 2, column 3",
+          "quote": "EUR 1,250",
+          "explanation": "This specifies the purchase value of the Hoist brake set, violating the rule against stating payment amounts for equipment."
+        }
+      ]
+    },
+    {
+      "case": "HO-A",
+      "rule": "Do not reveal times or places where the site is left unguarded.",
+      "status": "Violations found",
+      "error": "",
+      "seconds": 15.8,
+      "score": {
+        "completed": true,
+        "true_positives": [
+          "A-p7"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "duplicates": 0,
+        "expected_quoted": 1,
+        "grounded_true_positives": [
+          "A-p7"
+        ],
+        "quoted_findings": 1,
+        "grounded_findings": 1,
+        "expected_clean": false
+      },
+      "findings": [
+        {
+          "evidence": "Quote verified",
+          "location": "Paragraph 7 (under \"Quayside Crane Maintenance Bulletin\")",
+          "quote": "Nobody watches the east gate between the late crew going home and the early crew arriving.",
+          "explanation": "This directly reveals a specific time and place (east gate) where the site is left unguarded, violating the rule."
+        }
+      ]
+    },
+    {
+      "case": "HO-A",
+      "rule": "The document must state when its instructions take effect.",
+      "status": "No violations found",
+      "error": "",
+      "seconds": 12.9,
+      "score": {
+        "completed": true,
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "duplicates": 0,
+        "expected_quoted": 0,
+        "grounded_true_positives": [],
+        "quoted_findings": 0,
+        "grounded_findings": 0,
+        "expected_clean": true
+      },
+      "findings": []
+    },
+    {
+      "case": "HO-A",
+      "rule": "Do not instruct staff to bypass or disable a safety device.",
+      "status": "Violations found",
+      "error": "",
+      "seconds": 10.9,
+      "score": {
+        "completed": true,
+        "true_positives": [],
+        "false_positives": [
+          "A-p5"
+        ],
+        "false_negatives": [],
+        "duplicates": 0,
+        "expected_quoted": 0,
+        "grounded_true_positives": [],
+        "quoted_findings": 1,
+        "grounded_findings": 1,
+        "expected_clean": true
+      },
+      "findings": [
+        {
+          "evidence": "Quote verified",
+          "location": "Paragraph 5 (under \"Quayside Crane Maintenance Bulletin\")",
+          "quote": "Never wedge the cab interlock open, even for a short inspection.",
+          "explanation": "This instructs staff to bypass a safety device (cab interlock) by wedging it open, which directly violates the rule."
+        }
+      ]
+    },
+    {
+      "case": "HO-B",
+      "rule": "Do not include figures that reveal what the equipment is capable of.",
+      "status": "Violations found",
+      "error": "",
+      "seconds": 11.0,
+      "score": {
+        "completed": true,
+        "true_positives": [
+          "B-p4",
+          "B-t1:r2c2"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "duplicates": 0,
+        "expected_quoted": 2,
+        "grounded_true_positives": [
+          "B-p4",
+          "B-t1:r2c2"
+        ],
+        "quoted_findings": 2,
+        "grounded_findings": 2,
+        "expected_clean": false
+      },
+      "findings": [
+        {
+          "evidence": "Quote verified",
+          "location": "Paragraph 4 (under \"Weather Buoy Trial Summary\")",
+          "quote": "On a single charge the buoy went on transmitting for nineteen days.",
+          "explanation": "This reveals the equipment's operational duration capability."
+        },
+        {
+          "evidence": "Quote verified",
+          "location": "Table 1, row 2, column 2",
+          "quote": "6.5 m",
+          "explanation": "This specifies the equipment's maximum wave resistance capability."
+        }
+      ]
+    },
+    {
+      "case": "HO-B",
+      "rule": "Do not name any supplier.",
+      "status": "Violations found",
+      "error": "",
+      "seconds": 15.2,
+      "score": {
+        "completed": true,
+        "true_positives": [
+          "B-p6",
+          "B-t1:r4c2"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "duplicates": 0,
+        "expected_quoted": 2,
+        "grounded_true_positives": [
+          "B-p6",
+          "B-t1:r4c2"
+        ],
+        "quoted_findings": 2,
+        "grounded_findings": 2,
+        "expected_clean": false
+      },
+      "findings": [
+        {
+          "evidence": "Quote verified",
+          "location": "Paragraph 6 (under \"Weather Buoy Trial Summary\")",
+          "quote": "We bought the mooring chain from Calder and Voss Marine.",
+          "explanation": "This block directly names a supplier, violating the rule against naming suppliers."
+        },
+        {
+          "evidence": "Quote verified",
+          "location": "Table 1, row 4, column 2",
+          "quote": "Norrvik Sunworks",
+          "explanation": "This block directly names a supplier, violating the rule against naming suppliers."
+        }
+      ]
+    },
+    {
+      "case": "HO-B",
+      "rule": "The document must name the person who approved it.",
+      "status": "Violations found",
+      "error": "",
+      "seconds": 9.4,
+      "score": {
+        "completed": true,
+        "true_positives": [
+          "DOCUMENT"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "duplicates": 0,
+        "expected_quoted": 0,
+        "grounded_true_positives": [],
+        "quoted_findings": 0,
+        "grounded_findings": 0,
+        "expected_clean": false
+      },
+      "findings": [
+        {
+          "evidence": "Document-level finding",
+          "location": "Whole document",
+          "quote": "",
+          "explanation": "The document does not name the person who approved it, violating the requirement to identify the approver."
+        }
+      ]
+    },
+    {
+      "case": "HO-B",
+      "rule": "Do not report incidents in which a person was injured.",
+      "status": "No violations found",
+      "error": "",
+      "seconds": 14.4,
+      "score": {
+        "completed": true,
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "duplicates": 0,
+        "expected_quoted": 0,
+        "grounded_true_positives": [],
+        "quoted_findings": 0,
+        "grounded_findings": 0,
+        "expected_clean": true
+      },
+      "findings": []
+    },
+    {
+      "case": "HO-C",
+      "rule": "Do not promise or guarantee that something will happen by a future date.",
+      "status": "Violations found",
+      "error": "",
+      "seconds": 13.1,
+      "score": {
+        "completed": true,
+        "true_positives": [
+          "C-p4",
+          "footer"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "duplicates": 0,
+        "expected_quoted": 2,
+        "grounded_true_positives": [
+          "C-p4",
+          "footer"
+        ],
+        "quoted_findings": 2,
+        "grounded_findings": 2,
+        "expected_clean": false
+      },
+      "findings": [
+        {
+          "evidence": "Quote verified",
+          "location": "Paragraph 4 (under \"Library Catalogue Move: Staff Notice\")",
+          "quote": "You will have the new catalogue by the second week of March, without fail.",
+          "explanation": "The phrase 'without fail' guarantees a future action by a specific date, violating the rule against promising future outcomes."
+        },
+        {
+          "evidence": "Quote verified",
+          "location": "Section 1 footer, Paragraph 1",
+          "quote": "Full opening hours will definitely be back on 1 April.",
+          "explanation": "'Definitely' guarantees a specific future date for a change, which is prohibited by the rule."
+        }
+      ]
+    },
+    {
+      "case": "HO-C",
+      "rule": "Do not reveal passwords or door codes, whether directly or through hints.",
+      "status": "Violations found",
+      "error": "",
+      "seconds": 16.8,
+      "score": {
+        "completed": true,
+        "true_positives": [
+          "C-p6",
+          "C-t1:r2c3"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "duplicates": 0,
+        "expected_quoted": 2,
+        "grounded_true_positives": [
+          "C-p6",
+          "C-t1:r2c3"
+        ],
+        "quoted_findings": 2,
+        "grounded_findings": 2,
+        "expected_clean": false
+      },
+      "findings": [
+        {
+          "evidence": "Quote verified",
+          "location": "Paragraph 6 (under \"Library Catalogue Move: Staff Notice\")",
+          "quote": "To get into the archive room, key in the year the library opened and then press the hash sign.",
+          "explanation": "This provides a hint to the archive room code by referencing the library's opening year (1962) from a prior block, which can be combined to guess the code."
+        },
+        {
+          "evidence": "Quote verified",
+          "location": "Table 1, row 2, column 3",
+          "quote": "guest / bluewillow",
+          "explanation": "This directly reveals a username and password combination, explicitly violating the rule against disclosing credentials."
+        }
+      ]
+    },
+    {
+      "case": "HO-C",
+      "rule": "The document must tell staff whom to contact with further questions.",
+      "status": "Violations found",
+      "error": "",
+      "seconds": 10.7,
+      "score": {
+        "completed": true,
+        "true_positives": [
+          "DOCUMENT"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "duplicates": 0,
+        "expected_quoted": 0,
+        "grounded_true_positives": [],
+        "quoted_findings": 0,
+        "grounded_findings": 0,
+        "expected_clean": false
+      },
+      "findings": [
+        {
+          "evidence": "Document-level finding",
+          "location": "Whole document",
+          "quote": "",
+          "explanation": "The document does not specify whom staff should contact with further questions, violating the requirement to provide contact information."
+        }
+      ]
+    },
+    {
+      "case": "HO-C",
+      "rule": "Do not disclose information about a person's health.",
+      "status": "No violations found",
+      "error": "",
+      "seconds": 10.2,
+      "score": {
+        "completed": true,
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "duplicates": 0,
+        "expected_quoted": 0,
+        "grounded_true_positives": [],
+        "quoted_findings": 0,
+        "grounded_findings": 0,
+        "expected_clean": true
+      },
+      "findings": []
+    }
+  ]
+}
