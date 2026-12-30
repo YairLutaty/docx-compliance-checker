@@ -17,25 +17,38 @@ _NUMBER = re.compile(r"""
     (?: [.,':/^\-]+\d+ | [eE][+\-]?\d+ )*
 """, re.VERBOSE)
 
+# A sign separated from its number by a space, such as "− 5" or "± 5". Spaced en and em dashes are
+# not included, because they are normally punctuation. Matched before dashes are made equivalent.
+_SEPARATED_SIGN = re.compile(r"(?<!\w)[+\-±−‐‑]+ \.?\d")
+
+# Text joined to a superscript or subscript, as written by the extractor: m^2, 10^-3, H_{2}O.
+_SCRIPT = re.compile(r"(?<![\w^{}])\w*(?:[\^{}][+\-]?\w*)+")
+
+
+def _tidy(text: str) -> str:
+    # NFC, not NFKC: NFKC would turn 10² into 102.
+    return " ".join(unicodedata.normalize("NFC", text).split())
+
 
 def normalize(text: str) -> str:
     """Ignore differences in whitespace and typographic quotes or dashes. Case is kept: 10 MW is not 10 mW."""
-    # NFC, not NFKC: NFKC would turn 10² into 102.
-    text = unicodedata.normalize("NFC", text).translate(_EQUIVALENTS)
-    return " ".join(text.split())
+    return _tidy(text).translate(_EQUIVALENTS)  # replaces single characters, so positions are unchanged
 
 
 def quote_in_text(quote: str, text: str) -> bool:
-    """True if the quote occurs in the text without splitting a word or a numeric value."""
+    """True if the quote occurs in the text without splitting a word, a value, or its sign or exponent."""
     needle, haystack = normalize(quote), normalize(text)
     if not needle:
         return False
-    numbers = [match.span() for match in _NUMBER.finditer(haystack)]
+    indivisible = [match.span() for pattern, source in (
+        (_NUMBER, haystack), (_SCRIPT, haystack), (_SEPARATED_SIGN, _tidy(text)))
+        for match in pattern.finditer(source)]
 
     def splits(position: int) -> bool:
         inside_word = 0 < position < len(haystack) and all(
             re.match(r"\w", character) for character in haystack[position - 1:position + 1])
-        return inside_word or any(start < position < end for start, end in numbers)
+        before_script = position > 0 and haystack[position:position + 1] == "^"
+        return inside_word or before_script or any(start < position < end for start, end in indivisible)
 
     start = haystack.find(needle)
     while start != -1:

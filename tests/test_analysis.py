@@ -121,7 +121,30 @@ def test_block_text_cannot_forge_another_block():
     ("50 km", "(50 km)", True),
     ("5", "model X-5", True),
     ("2E-3 W", "at 2E-3 W", True),
-    ("3 W", "at 2E-3 W", False)])
+    ("3 W", "at 2E-3 W", False),
+    # A sign or tolerance separated by a space still belongs to the number.
+    ("5 °C", "at − 5 °C", False),
+    ("5 °C", "− 5 °C", False),
+    ("5 °C", "at - 5 °C", False),
+    ("5 V", "± 5 V", False),
+    ("5 V", "+/- 5 V", False),
+    ("5 V", "(± 5 V)", False),
+    ("5 V", "±\u00a05 V", False),
+    (".5 V", "± .5 V", False),
+    ("− 5 °C", "at − 5 °C", True),
+    ("± 5 V", "output ± 5 V", True),
+    ("5 °C", "from − 5 °C to 5 °C", True),
+    ("5 km", "Detection range – 5 km", True),
+    ("5 km", "Detection range — 5 km", True),
+    ("X-5", "model X-5", True),
+    # Superscripts and subscripts as written by the extractor.
+    ("5 m", "5 m^2", False),
+    ("H_{2", "H_{2}O", False),
+    ("O", "H_{2}O", False),
+    ("(a+b)", "(a+b)^2", False),
+    ("5 m^2", "area of 5 m^2.", True),
+    ("H_{2}O", "uses H_{2}O only", True),
+    ("max_range", "the max_range value", True)])
 def test_quote_matching(quote, text, expected):
     assert quote_in_text(quote, text) is expected
 

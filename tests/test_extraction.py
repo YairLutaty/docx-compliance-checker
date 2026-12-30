@@ -1,9 +1,13 @@
+import json
 from io import BytesIO
 
 import pytest
 from docx import Document
+from docx.enum.style import WD_STYLE_TYPE
 from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
 
+from checker.analysis import Status, examine
 from checker.extraction import ExtractionError, extract_docx
 from scripts.make_sample import build
 
@@ -85,3 +89,70 @@ def test_oversized_uncompressed_document_is_rejected(monkeypatch):
     monkeypatch.setattr("checker.extraction.MAX_UNCOMPRESSED_BYTES", 1000)
     with pytest.raises(ExtractionError, match="too large"):
         extract_docx(to_bytes(build()))
+
+
+def script_paragraph(document, *pieces):
+    """Pieces are text, or (text, "superscript" | "subscript")."""
+    paragraph = document.add_paragraph()
+    for piece in pieces:
+        text, script = piece if isinstance(piece, tuple) else (piece, None)
+        run = paragraph.add_run(text)
+        if script:
+            setattr(run.font, script, True)
+    return paragraph
+
+
+@pytest.mark.parametrize("pieces, expected", [
+    (["The range is 10", ("2", "superscript"), " m."], "The range is 10^2 m."),  # from the review
+    (["10", ("-3", "superscript"), " s"], "10^-3 s"),
+    (["10", ("1", "superscript"), ("2", "superscript"), " Hz"], "10^12 Hz"),
+    (["H", ("2", "subscript"), "O"], "H_{2}O"),
+    (["V", ("max", "subscript"), " is 5"], "V_max is 5"),
+    (["10", ("2 ", "superscript"), "m"], "10^2 m"),
+    (["the 5", ("th", "superscript"), " unit"], "the 5th unit")])
+def test_superscripts_and_subscripts_stay_distinct(pieces, expected):
+    doc = Document()
+    script_paragraph(doc, *pieces)
+    table = doc.add_table(rows=1, cols=1)
+    table.cell(0, 0)._tc.append(script_paragraph(doc, *pieces)._p)
+    result = extract_docx(to_bytes(doc))
+    assert [b.text for b in result.blocks] == [expected, expected]
+    assert result.warnings == []
+
+
+def test_superscript_inherited_from_styles_and_direct_override():
+    doc = Document()
+    base = doc.styles.add_style("Exponent", WD_STYLE_TYPE.CHARACTER)
+    base.font.superscript = True
+    derived = doc.styles.add_style("Derived exponent", WD_STYLE_TYPE.CHARACTER)
+    derived.base_style = base
+    paragraph = doc.add_paragraph("10")
+    paragraph.add_run("2", style=derived)
+    override = doc.add_paragraph("10").add_run("2", style=derived)
+    setting = OxmlElement("w:vertAlign")
+    setting.set(qn("w:val"), "baseline")
+    override._r.get_or_add_rPr().append(setting)
+    assert [b.text for b in extract_docx(to_bytes(doc)).blocks] == ["10^2", "102"]
+
+
+def test_manually_raised_number_is_reported():
+    doc = Document()
+    run = doc.add_paragraph("10").add_run("2")
+    position = OxmlElement("w:position")
+    position.set(qn("w:val"), "6")
+    run._r.get_or_add_rPr().append(position)
+    warnings = extract_docx(to_bytes(doc)).warnings
+    assert len(warnings) == 1 and "exponent" in warnings[0]
+
+
+@pytest.mark.parametrize("quote, status", [
+    ("102 m", Status.NEEDS_REVIEW), ("10", Status.NEEDS_REVIEW), ("10^2 m", Status.VIOLATIONS)])
+def test_formatted_exponent_through_the_pipeline(quote, status):
+    class Scripted:
+        def complete(self, system, user, schema):
+            return json.dumps({"findings": [
+                {"kind": "quoted", "block_id": "B1", "quote": quote, "explanation": "why"}]})
+    doc = Document()
+    script_paragraph(doc, "The range is 10", ("2", "superscript"), " m.")
+    (result,) = examine(extract_docx(to_bytes(doc)), ["rule"], Scripted(), 10_000)
+    assert result.status is status

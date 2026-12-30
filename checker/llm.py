@@ -10,7 +10,7 @@ import os
 import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
-from typing import Literal
+from typing import Annotated, Literal
 from urllib.parse import urlsplit
 
 import openai
@@ -18,7 +18,8 @@ from pydantic import BaseModel, Field, ValidationError
 
 from .validation import parse_json
 
-logging.getLogger("httpx").setLevel(logging.WARNING)  # its INFO messages contain request URLs
+for _name in ("httpx", "httpx2"):  # the OpenAI library may use either; INFO messages contain request URLs
+    logging.getLogger(_name).setLevel(logging.WARNING)
 
 MESSAGE_FORMAT_TOKENS = 512  # allowance for the markup a server adds around the messages
 
@@ -75,9 +76,12 @@ class Settings:
 
 
 class _Message(BaseModel):
+    role: Literal["assistant"] = "assistant"
     content: str = Field(min_length=1)
+    error: None = None
     refusal: Literal[""] | None = None
-    tool_calls: list = Field(default=[], max_length=0)
+    function_call: None = None
+    tool_calls: Annotated[list, Field(max_length=0)] | None = None
 
 
 class _Choice(BaseModel):
@@ -87,7 +91,10 @@ class _Choice(BaseModel):
 
 
 class _Envelope(BaseModel):
-    """The only response shape accepted: one complete answer, with no error or refusal."""
+    """The only response shape accepted: one complete answer, with no error or refusal.
+
+    Other fields are ignored, because providers add their own metadata.
+    """
     choices: list[_Choice] = Field(min_length=1, max_length=1)
     error: None = None
 
@@ -159,7 +166,7 @@ class LLMClient:
         root = self.settings.base_url.rstrip("/").removesuffix("/v1")
         try:
             with urllib.request.urlopen(root + "/api/version", timeout=5) as response:
-                body = response.read(10_000)
+                body = response.read(10_000).decode()
         except urllib.error.HTTPError as error:
             if error.code < 500:
                 return None
@@ -167,7 +174,7 @@ class LLMClient:
         except (OSError, ValueError, http.client.HTTPException):
             raise LLMError("Could not connect to the LLM server.") from None
         try:
-            return root if "version" in json.loads(body) else None
+            return root if "version" in parse_json(body) else None
         except (ValueError, TypeError):
             return None
 
@@ -185,12 +192,12 @@ class LLMClient:
             raise LLMError("Ollama could not load the model.") from None
         try:
             with urllib.request.urlopen(root + "/api/ps", timeout=5) as response:
-                loaded = {model["name"]: model["context_length"] for model in json.load(response)["models"]}
-            name = self.settings.model
-            context = loaded[name] if name in loaded else loaded[name + ":latest"]
-            if type(context) is int and context > 0:
-                return context
-        except (OSError, ValueError, KeyError, TypeError, AttributeError, http.client.HTTPException):
+                models = parse_json(response.read().decode())["models"]
+            names = (self.settings.model, self.settings.model + ":latest")
+            sizes = [model["context_length"] for model in models if model["name"] in names]
+            if sizes and all(type(size) is int and size == sizes[0] > 0 for size in sizes):
+                return sizes[0]
+        except (OSError, RecursionError, ValueError, KeyError, TypeError, AttributeError, http.client.HTTPException):
             pass
         raise LLMError("Could not determine the context size of the Ollama model, so a complete "
                        "examination cannot be guaranteed.")

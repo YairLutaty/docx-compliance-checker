@@ -1,11 +1,13 @@
 """DOCX -> ordered text blocks with stable IDs and human-readable locations."""
 from dataclasses import dataclass, field
 from io import BytesIO
+from itertools import groupby
 from zipfile import BadZipFile, ZipFile
 
 from docx import Document
 from docx.oxml.ns import qn
 from docx.table import Table
+from docx.text.hyperlink import Hyperlink
 
 
 MAX_UNCOMPRESSED_BYTES = 100 * 1024 * 1024  # a small DOCX can expand enormously
@@ -13,6 +15,10 @@ MAX_UNCOMPRESSED_BYTES = 100 * 1024 * 1024  # a small DOCX can expand enormously
 
 class ExtractionError(Exception):
     """The file cannot be read, or holds no text that can be examined."""
+
+
+# Superscripts that cannot be mistaken for part of a value, such as the "th" in 5th.
+PLAIN_SCRIPTS = {"st", "nd", "rd", "th", "tm", "sm"}
 
 
 @dataclass(frozen=True)
@@ -83,6 +89,9 @@ def _extract(document) -> ExtractedDocument:
     for label, tags in UNSUPPORTED.items():
         if any(next(root.iter(_tag(tag)), None) is not None for root in roots for tag in tags):
             result.warnings.append(f"Not examined: {label}.")
+    if any(_is_shifted_number(run) for root in roots for run in root.iter(qn("w:r"))):
+        result.warnings.append("Numbers raised or lowered by manual positioning are read as ordinary digits, "
+                               "so an exponent may look like part of a number.")
     if any(_is_unread(text, known) for root in roots for text in root.iter(qn("w:t"))):
         result.warnings.append("Not examined: text inside other unsupported structures (such as fields).")
     return result
@@ -99,6 +108,45 @@ def _is_unread(text, known: set[str]) -> bool:
     """True if the text sits inside a structure that is neither read nor already reported."""
     ancestors = {ancestor.tag for ancestor in text.iterancestors()}
     return not ancestors & known and bool(ancestors - {qn(tag) for tag in READ_THROUGH})
+
+
+def _is_shifted_number(run) -> bool:
+    position = run.find(f"{qn('w:rPr')}/{qn('w:position')}")
+    return (position is not None and position.get(qn("w:val")) != "0"
+            and any(c.isdigit() for text in run.iter(qn("w:t")) for c in text.text or ""))
+
+
+def _paragraph_text(paragraph) -> str:
+    """Paragraph text with superscripts as ^2 and subscripts as _2, so 10 squared is not read as 102."""
+    runs = []
+    for item in paragraph.iter_inner_content():
+        runs += item.runs if isinstance(item, Hyperlink) else [item]
+    pieces = [(mark, "".join(run.text for _, run in group)) for mark, group in groupby(
+        ((_script_mark(run, paragraph), run) for run in runs if run.text), key=lambda pair: pair[0])]
+    result = ""
+    for index, (mark, text) in enumerate(pieces):
+        content = text.strip()
+        if mark and any(c.isalnum() for c in content) and content.casefold() not in PLAIN_SCRIPTS:
+            following = text[len(text.rstrip()):] + (pieces[index + 1][1] if index + 1 < len(pieces) else "")
+            if following[:1].isalnum():  # braces show where the script ends, as in H_{2}O
+                content = f"{{{content}}}"
+            text = text.replace(text.strip(), mark + content, 1)
+        result += text
+    return result.strip()
+
+
+def _script_mark(run, paragraph) -> str:
+    """"^", "_" or "", from the run itself or else its character style or paragraph style."""
+    sources = [run._r]
+    for style in (run.style, paragraph.style):
+        while style is not None:
+            sources.append(style.element)
+            style = style.base_style
+    for source in sources:
+        setting = source.find(f"{qn('w:rPr')}/{qn('w:vertAlign')}")
+        if setting is not None:
+            return {"superscript": "^", "subscript": "_"}.get(setting.get(qn("w:val")), "")
+    return ""
 
 
 def _headers_and_footers(document):
@@ -120,9 +168,8 @@ def _add_container(result: ExtractedDocument, container, prefix: str) -> None:
         if isinstance(item, Table):
             table_number += 1
             _add_table(result, item, _join(prefix, f"Table {table_number}"))
-        elif item.text.strip():
+        elif text := _paragraph_text(item):
             paragraph_number += 1
-            text = item.text.strip()
             location = _join(prefix, f"Paragraph {paragraph_number}")
             if ((item.style.name if item.style else "") or "").startswith(("Heading", "Title")):
                 heading = text
@@ -144,8 +191,8 @@ def _add_table(result: ExtractedDocument, table: Table, prefix: str) -> None:
                 if isinstance(item, Table):
                     nested += 1
                     _add_table(result, item, f"{location}, nested table {nested}")
-                elif item.text.strip():
-                    _add_block(result, location, item.text.strip())
+                elif text := _paragraph_text(item):
+                    _add_block(result, location, text)
 
 
 def _add_block(result: ExtractedDocument, location: str, text: str) -> None:

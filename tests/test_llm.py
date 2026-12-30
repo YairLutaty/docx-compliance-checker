@@ -1,5 +1,7 @@
 """The client is tested over real HTTP against a small local stand-in for a model server."""
 import json
+import subprocess
+import sys
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -77,6 +79,9 @@ INVALID_RESPONSES = {
     "choice error": envelope(choice={"error": {"message": CANARY}}),
     "refusal": envelope(message={"refusal": "no"}),
     "tool call": envelope(message={"tool_calls": [{"id": "1"}]}),
+    "message error": envelope(message={"error": {"message": CANARY}}),
+    "function call": envelope(message={"function_call": {"name": "f", "arguments": "{}"}}),
+    "wrong role": envelope(message={"role": "user"}),
     "null message": {"choices": [{"finish_reason": "stop", "message": None}]},
     "missing message": {"choices": [{"finish_reason": "stop"}]},
     "null content": envelope(content=None),
@@ -102,6 +107,15 @@ def test_invalid_response_is_not_checked_and_the_next_rule_still_runs(server, bo
     assert second.status is Status.NO_VIOLATIONS
 
 
+def test_harmless_provider_metadata_is_accepted(server):
+    server.completions = [(200, envelope(
+        id="1", usage={"total_tokens": 5}, error=None, choice={"logprobs": None},
+        message={"refusal": None, "tool_calls": None, "function_call": None, "reasoning": "...", "annotations": []}))]
+    assert server.client().complete("s", "u", {}) == '{"findings": []}'
+    del server.completions[0][1]["choices"][0]["message"]["role"]
+    assert server.client().complete("s", "u", {}) == '{"findings": []}'
+
+
 # --- Credential protection ---
 
 @pytest.mark.parametrize("status, expected", [
@@ -114,6 +128,29 @@ def test_provider_errors_are_replaced_by_safe_messages(server, status, expected,
     assert expected in result.error
     output = capfd.readouterr()
     assert CANARY not in result.error + output.out + output.err + caplog.text
+
+
+def test_request_logging_does_not_expose_the_endpoint_or_key(server):
+    """Run separately, because logging must be configured the way an ordinary program does it."""
+    program = """if True:
+        import logging, sys
+        logging.basicConfig(level=logging.INFO)
+        from checker.llm import LLMClient, Settings
+        if sys.argv[2] == "control":
+            for name in ("httpx", "httpx2"):
+                logging.getLogger(name).setLevel(logging.INFO)
+        print(LLMClient(Settings(base_url=sys.argv[1], model="m", api_key="KEY_CANARY",
+                                 context_tokens=32768)).complete("s", "u", {}))
+    """
+    url = f"http://127.0.0.1:{server.http.server_port}/PATH_CANARY/v1"
+
+    def output(mode):
+        done = subprocess.run([sys.executable, "-c", program, url, mode], capture_output=True, text=True, check=True)
+        return done.stdout + done.stderr
+
+    protected = output("protected")
+    assert "findings" in protected and "PATH_CANARY" not in protected and "KEY_CANARY" not in protected
+    assert "PATH_CANARY" in output("control")  # without the protection, the URL is logged
 
 
 def test_credentials_in_the_endpoint_are_never_shown():
@@ -147,7 +184,9 @@ def test_context_boundary_is_exact(server, effort, reserved):
 @pytest.mark.parametrize("change", [
     {"version": (500, {})}, {"load": (500, {})}, {"load": (404, {})}, {"ps": (500, {})}, {"ps": (200, "oops")},
     {"ps": (200, {"models": []})}, {"ps": (200, {"models": [{"name": "m:latest"}]})},
-    {"ps": (200, {"models": [{"name": "m:latest", "context_length": 0}]})}])
+    {"ps": (200, {"models": [{"name": "m:latest", "context_length": 0}]})},
+    {"ps": (200, {"models": [{"name": "m:latest", "context_length": n} for n in (32768, 65536)]})},
+    {"ps": (200, '{"models": [{"name": "m:latest", "context_length": 32768, "context_length": 65536}]}')}])
 @pytest.mark.parametrize("context_tokens", [0, 100_000])
 def test_unknown_ollama_context_is_never_bypassed(server, change, context_tokens):
     vars(server).update(change)

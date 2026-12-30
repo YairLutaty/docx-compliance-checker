@@ -139,6 +139,10 @@ Everything in `checker/` works without the browser interface. The main design ch
   app warns when it finds them.
 - Headers and footers stored in the file are examined even if Word does not currently display them, such as an
   unused first-page header.
+- Word superscripts and subscripts, including those set by a character or paragraph style, are read as `10^2`
+  and `H_{2}O`. Numbers raised by manual positioning are read as ordinary digits, with a warning. Formatting set
+  only by a table style is not detected.
+- A number after a spaced sign, as in "− 5 °C" or "Range - 5 km", is verified only if the quote includes the sign.
 - Automatic list numbers are not extracted, and there is no warning about them.
 - Locations are paragraph, table and section numbers, not page numbers. Empty paragraphs are not counted.
 - Instructions hidden in a document could still influence the model.
