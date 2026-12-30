@@ -60,6 +60,61 @@ Each finding is marked in one of three ways:
 - **Needs review – quote not verified:** it was not found there, so check the finding yourself.
 - **Document-level finding:** something required is missing, so there is no text to quote.
 
+## Use it from the command line
+
+The same examination runs without the browser:
+
+```bash
+.venv/bin/python -m checker samples/synthetic_system.docx \
+  --rule "Do not disclose numerical system performance information."
+```
+
+Repeat `--rule` for more rules, or use `--rules-file FILE` with one rule per line. Add `--json` for structured
+output. The exit code is 0 if every rule was checked, with or without violations, 1 if any rule was not
+checked, and 2 if nothing could be examined.
+
+## Use it as an Agent Skill
+
+The Skill lets an agent such as Claude Code run the same examination when you ask it to check a document. Its
+source is in `skills/document-compliance-check`. The installer adds a copy of `checker/` and a separate Python
+environment, so the installed Skill does not depend on this folder. Ollama and `qwen3:8b` are still needed.
+
+1. Install it for all your Claude Code projects, in `~/.claude/skills`:
+
+   ```bash
+   python3.12 install_skill.py
+   ```
+
+   To install it for one project, or for another agent that supports the `SKILL.md` format, give that skills
+   folder instead:
+
+   ```bash
+   python3.12 install_skill.py /path/to/project/.claude/skills
+   ```
+
+2. Start a new Claude Code session and ask, for example:
+
+   ```text
+   Check samples/synthetic_system.docx against this rule: Do not disclose numerical system performance information.
+   ```
+
+   You can also type `/document-compliance-check` followed by the request. Claude Code may ask for permission to
+   run the checker.
+
+The result should be the same two violations as in the browser.
+
+**What was tested:** on 30 December 2026, the project owner sent the request above in a new Claude Code session on
+macOS. Claude Code chose the Skill by itself, ran the checker with `qwen3:8b`, and reported both violations with
+verified quotes in 12.7 seconds. This was one manual test. Separately, during development, the installed checker was
+run directly, without an agent, and gave the same findings. Other agents and Windows were not tested.
+
+The configuration variables below also apply
+if they are set where the agent starts. To update or uninstall the Skill, delete its folder.
+
+**Privacy:** the checker keeps the document on your computer, and the Skill tells the agent not to open the file.
+However, the results, including quotes, go to the agent and therefore to its provider. For confidential
+documents, use the browser or the command line.
+
 ## Configuration
 
 Settings are environment variables, all optional.
@@ -111,6 +166,7 @@ DOCX -> extraction.py -> numbered text blocks with locations
      -> analysis.py   -> Pydantic checks the structure
      -> validation.py -> ordinary code looks for each quote in the cited block
      -> app.py        -> results in the browser
+        __main__.py   -> results on the command line, also used by the Agent Skill
 ```
 
 Everything in `checker/` works without the browser interface. The main design choices:
@@ -132,6 +188,9 @@ Everything in `checker/` works without the browser interface. The main design ch
 
 ## Limitations
 
+- Rules about missing information depend on their wording. On the sample document, which has no version number,
+  "The document must include a version number." was reported, but "The document must state a version number."
+  was not.
 - The model can miss violations or report false ones. A verified quote proves that the text exists, not that it
   breaks the rule. Results need human review.
 - These are not examined: images, text boxes, charts, footnotes, endnotes, comments, equations, embedded
@@ -155,5 +214,23 @@ Everything in `checker/` works without the browser interface. The main design ch
 ```
 
 These tests do not need Ollama. They cover extraction, validation, error handling and scoring with simulated
-model responses, so they do not measure the model's accuracy. For that, see
-[evaluation/README.md](evaluation/README.md). No benchmark results have been recorded yet.
+model responses, so they do not measure the model's accuracy.
+
+Accuracy was measured with one run of the development benchmark, using `qwen3:8b` and the default settings:
+
+| Metric | Result |
+|---|---|
+| Size | 11 documents, 18 rule checks, 16 expected violations |
+| Correct / false positives / missed | 16 / 2 / 0 |
+| Precision, recall, F1 | 88.9%, 100%, 94.1% |
+| Evidence grounding | 17 of 17 quotes verified |
+| Rule completion | 18 of 18 |
+| Clean-rule accuracy | 6 of 7 (85.7%) |
+| Time | 204 seconds in total; median 10.1 seconds per rule |
+
+Both false positives were numbers that did not describe the system: the length of a test route, and the page
+count of a user guide.
+
+These figures describe a small, synthetic set written largely by the same AI agent that wrote the prompt. They
+do not predict accuracy on real documents. For definitions, raw results and settings, see
+[evaluation/README.md](evaluation/README.md).

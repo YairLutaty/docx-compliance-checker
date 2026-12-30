@@ -43,7 +43,7 @@ be mistaken for a model error.
 ## Run it
 
 ```bash
-.venv/bin/python -m evaluation.run evaluation/dev_cases.json --output evaluation/dev_results.json
+.venv/bin/python -m evaluation.run evaluation/dev_cases.json --output evaluation/results/my_run.json
 ```
 
 The output records the commit, model, settings, a hash of the cases file, and every finding.
@@ -76,6 +76,43 @@ Counts are pooled over all rule checks. A metric with a zero denominator is `nul
 The semantic metrics measure raw detection: was the right place reported, even if the quote could not be
 verified? The grounded metrics count only detections backed by a verified quote, so an unverified quote never
 counts as a grounded true positive. A rule that was not checked never counts as clean.
+
+## Baseline result
+
+One run on 30 December 2026, on an Apple M4 Pro with 48 GB of memory. It was not repeated or tuned.
+Raw output: [`results/dev_baseline_467977b_qwen3-8b.json`](results/dev_baseline_467977b_qwen3-8b.json).
+
+| Metric | Result |
+|---|---|
+| TP / FP / FN | 16 / 2 / 0 |
+| Semantic precision / recall / F1 | 0.889 / 1.000 / 0.941 |
+| Grounded true positives / grounded recall | 15 / 1.000 |
+| Evidence grounding | 1.000 (17 of 17) |
+| Rule completion | 1.000 (18 of 18) |
+| Clean-rule accuracy | 0.857 (6 of 7) |
+| Runtime | 204 s; per rule 5.7 to 24.7 s, median 10.1 s |
+
+Both false positives were numbers unrelated to what the system can do, in text that also discussed performance:
+
+- `near_miss_test_route`: "The test route was 34 km long"
+- `semantic_performance`: "The user guide is twenty pages long."
+
+## Frozen configuration
+
+After this baseline, the prompt, model and settings were frozen at commit
+`467977bc5db38e9260f1c6d5673502fc3eb5e468`. `tests/test_frozen_configuration.py` fails if the prompt or main
+settings change.
+
+| Item | Value |
+|---|---|
+| Model | `qwen3:8b`, Q4_K_M, Ollama ID `500a1f067a9f` |
+| Server | Ollama 0.32.5, loaded context 32,768 tokens |
+| Request | temperature 0, reasoning effort `low`, at most 4,096 output tokens |
+| Prompt | `SYSTEM_PROMPT` in `checker/analysis.py`, SHA-256 `940365e6b5a52d573979e3f2890873afb4a886b97140bce00b11af251b5d5db1` |
+| Cases | `dev_cases.json`, SHA-256 `62380b85adb510d0d0604d09a9aca1527f7d85a3f43aebb9e272163d13c425f4` |
+
+Reasons: precision and recall were above the provisional 80% aim. Two errors are too few to tune on without
+risking recall, and for a disclosure check a false alarm is less harmful than a missed violation.
 
 ## What the scores cannot show
 

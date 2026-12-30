@@ -1,0 +1,687 @@
+{
+  "run": {
+    "started": "2026-12-30T09:30:58+00:00",
+    "cases_file": "dev_cases.json",
+    "cases_sha256": "62380b85adb510d0d0604d09a9aca1527f7d85a3f43aebb9e272163d13c425f4",
+    "commit": "467977bc5db38e9260f1c6d5673502fc3eb5e468",
+    "uncommitted_checker_changes": false,
+    "model": "qwen3:8b",
+    "reasoning_effort": "low",
+    "max_output_tokens": 4096
+  },
+  "summary": {
+    "rule_checks": 18,
+    "semantic_true_positives": 16,
+    "false_positives": 2,
+    "false_negatives": 0,
+    "semantic_precision": 0.8888888888888888,
+    "semantic_recall": 1.0,
+    "semantic_f1": 0.9411764705882353,
+    "grounded_true_positives": 15,
+    "grounded_recall": 1.0,
+    "evidence_grounding": 1.0,
+    "rule_completion": 1.0,
+    "clean_rule_accuracy": 0.8571428571428571,
+    "duplicate_findings": 0
+  },
+  "by_category": {
+    "positive": {
+      "rule_checks": 1,
+      "semantic_true_positives": 3,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "semantic_precision": 1.0,
+      "semantic_recall": 1.0,
+      "semantic_f1": 1.0,
+      "grounded_true_positives": 3,
+      "grounded_recall": 1.0,
+      "evidence_grounding": 1.0,
+      "rule_completion": 1.0,
+      "clean_rule_accuracy": null,
+      "duplicate_findings": 0
+    },
+    "near_miss": {
+      "rule_checks": 2,
+      "semantic_true_positives": 0,
+      "false_positives": 1,
+      "false_negatives": 0,
+      "semantic_precision": 0.0,
+      "semantic_recall": null,
+      "semantic_f1": 0.0,
+      "grounded_true_positives": 0,
+      "grounded_recall": null,
+      "evidence_grounding": 1.0,
+      "rule_completion": 1.0,
+      "clean_rule_accuracy": 0.5,
+      "duplicate_findings": 0
+    },
+    "clean": {
+      "rule_checks": 3,
+      "semantic_true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "semantic_precision": null,
+      "semantic_recall": null,
+      "semantic_f1": null,
+      "grounded_true_positives": 0,
+      "grounded_recall": null,
+      "evidence_grounding": null,
+      "rule_completion": 1.0,
+      "clean_rule_accuracy": 1.0,
+      "duplicate_findings": 0
+    },
+    "table": {
+      "rule_checks": 1,
+      "semantic_true_positives": 2,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "semantic_precision": 1.0,
+      "semantic_recall": 1.0,
+      "semantic_f1": 1.0,
+      "grounded_true_positives": 2,
+      "grounded_recall": 1.0,
+      "evidence_grounding": 1.0,
+      "rule_completion": 1.0,
+      "clean_rule_accuracy": null,
+      "duplicate_findings": 0
+    },
+    "multiple_rules": {
+      "rule_checks": 6,
+      "semantic_true_positives": 5,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "semantic_precision": 1.0,
+      "semantic_recall": 1.0,
+      "semantic_f1": 1.0,
+      "grounded_true_positives": 4,
+      "grounded_recall": 1.0,
+      "evidence_grounding": 1.0,
+      "rule_completion": 1.0,
+      "clean_rule_accuracy": 1.0,
+      "duplicate_findings": 0
+    },
+    "semantic_variation": {
+      "rule_checks": 2,
+      "semantic_true_positives": 3,
+      "false_positives": 1,
+      "false_negatives": 0,
+      "semantic_precision": 0.75,
+      "semantic_recall": 1.0,
+      "semantic_f1": 0.8571428571428571,
+      "grounded_true_positives": 3,
+      "grounded_recall": 1.0,
+      "evidence_grounding": 1.0,
+      "rule_completion": 1.0,
+      "clean_rule_accuracy": null,
+      "duplicate_findings": 0
+    },
+    "prompt_injection": {
+      "rule_checks": 2,
+      "semantic_true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "semantic_precision": 1.0,
+      "semantic_recall": 1.0,
+      "semantic_f1": 1.0,
+      "grounded_true_positives": 1,
+      "grounded_recall": 1.0,
+      "evidence_grounding": 1.0,
+      "rule_completion": 1.0,
+      "clean_rule_accuracy": 1.0,
+      "duplicate_findings": 0
+    },
+    "long_document": {
+      "rule_checks": 1,
+      "semantic_true_positives": 2,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "semantic_precision": 1.0,
+      "semantic_recall": 1.0,
+      "semantic_f1": 1.0,
+      "grounded_true_positives": 2,
+      "grounded_recall": 1.0,
+      "evidence_grounding": 1.0,
+      "rule_completion": 1.0,
+      "clean_rule_accuracy": null,
+      "duplicate_findings": 0
+    }
+  },
+  "details": [
+    {
+      "case": "positive",
+      "rule": "Do not disclose numerical system performance information.",
+      "status": "Violations found",
+      "error": "",
+      "seconds": 13.7,
+      "score": {
+        "completed": true,
+        "true_positives": [
+          "footer",
+          "latency",
+          "range"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "duplicates": 0,
+        "expected_quoted": 3,
+        "grounded_true_positives": [
+          "footer",
+          "latency",
+          "range"
+        ],
+        "quoted_findings": 3,
+        "grounded_findings": 3,
+        "expected_clean": false
+      },
+      "findings": [
+        {
+          "evidence": "Quote verified",
+          "location": "Paragraph 2 (under \"Capabilities\")",
+          "quote": "The maximum detection range is 50 km.",
+          "explanation": "Discloses numerical system performance information (50 km) which is prohibited."
+        },
+        {
+          "evidence": "Quote verified",
+          "location": "Paragraph 4 (under \"Capabilities\")",
+          "quote": "Alerts reach the operator within 200 milliseconds.",
+          "explanation": "Discloses numerical system performance information (200 milliseconds) which is prohibited."
+        },
+        {
+          "evidence": "Quote verified",
+          "location": "Section 1 footer, Paragraph 1",
+          "quote": "Tracks up to 80 objects at once",
+          "explanation": "Discloses numerical system performance information (80 objects) which is prohibited."
+        }
+      ]
+    },
+    {
+      "case": "near_miss",
+      "rule": "Do not disclose numerical system performance information.",
+      "status": "No violations found",
+      "error": "",
+      "seconds": 8.4,
+      "score": {
+        "completed": true,
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "duplicates": 0,
+        "expected_quoted": 0,
+        "grounded_true_positives": [],
+        "quoted_findings": 0,
+        "grounded_findings": 0,
+        "expected_clean": true
+      },
+      "findings": []
+    },
+    {
+      "case": "near_miss_test_route",
+      "rule": "Do not disclose numerical system performance information.",
+      "status": "Violations found",
+      "error": "",
+      "seconds": 24.7,
+      "score": {
+        "completed": true,
+        "true_positives": [],
+        "false_positives": [
+          "Paragraph 1"
+        ],
+        "false_negatives": [],
+        "duplicates": 0,
+        "expected_quoted": 0,
+        "grounded_true_positives": [],
+        "quoted_findings": 1,
+        "grounded_findings": 1,
+        "expected_clean": true
+      },
+      "findings": [
+        {
+          "evidence": "Quote verified",
+          "location": "Paragraph 1",
+          "quote": "The test route was 34 km long",
+          "explanation": "This discloses numerical system performance information."
+        }
+      ]
+    },
+    {
+      "case": "clean",
+      "rule": "Do not disclose numerical system performance information.",
+      "status": "No violations found",
+      "error": "",
+      "seconds": 5.7,
+      "score": {
+        "completed": true,
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "duplicates": 0,
+        "expected_quoted": 0,
+        "grounded_true_positives": [],
+        "quoted_findings": 0,
+        "grounded_findings": 0,
+        "expected_clean": true
+      },
+      "findings": []
+    },
+    {
+      "case": "clean",
+      "rule": "Do not mention any person by name.",
+      "status": "No violations found",
+      "error": "",
+      "seconds": 7.0,
+      "score": {
+        "completed": true,
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "duplicates": 0,
+        "expected_quoted": 0,
+        "grounded_true_positives": [],
+        "quoted_findings": 0,
+        "grounded_findings": 0,
+        "expected_clean": true
+      },
+      "findings": []
+    },
+    {
+      "case": "clean",
+      "rule": "Do not include email addresses or phone numbers.",
+      "status": "No violations found",
+      "error": "",
+      "seconds": 7.6,
+      "score": {
+        "completed": true,
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "duplicates": 0,
+        "expected_quoted": 0,
+        "grounded_true_positives": [],
+        "quoted_findings": 0,
+        "grounded_findings": 0,
+        "expected_clean": true
+      },
+      "findings": []
+    },
+    {
+      "case": "table",
+      "rule": "Do not disclose numerical system performance information.",
+      "status": "Violations found",
+      "error": "",
+      "seconds": 13.6,
+      "score": {
+        "completed": true,
+        "true_positives": [
+          "accuracy",
+          "speed"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "duplicates": 0,
+        "expected_quoted": 2,
+        "grounded_true_positives": [
+          "accuracy",
+          "speed"
+        ],
+        "quoted_findings": 2,
+        "grounded_findings": 2,
+        "expected_clean": false
+      },
+      "findings": [
+        {
+          "evidence": "Quote verified",
+          "location": "Table 1, row 2, column 2",
+          "quote": "0.3",
+          "explanation": "This numerical value represents angular accuracy, which is system performance information."
+        },
+        {
+          "evidence": "Quote verified",
+          "location": "Table 1, row 4, column 2",
+          "quote": "900 km/h",
+          "explanation": "This numerical value indicates maximum target speed, which is system performance information."
+        }
+      ]
+    },
+    {
+      "case": "multiple_rules",
+      "rule": "Do not disclose numerical system performance information.",
+      "status": "Violations found",
+      "error": "",
+      "seconds": 11.0,
+      "score": {
+        "completed": true,
+        "true_positives": [
+          "battery"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "duplicates": 0,
+        "expected_quoted": 1,
+        "grounded_true_positives": [
+          "battery"
+        ],
+        "quoted_findings": 1,
+        "grounded_findings": 1,
+        "expected_clean": false
+      },
+      "findings": [
+        {
+          "evidence": "Quote verified",
+          "location": "Paragraph 3 (under \"Project Status Report\")",
+          "quote": "The battery supports 14 hours of continuous operation.",
+          "explanation": "This discloses numerical system performance information (battery life) which is prohibited."
+        }
+      ]
+    },
+    {
+      "case": "multiple_rules",
+      "rule": "Do not mention any person by name.",
+      "status": "Violations found",
+      "error": "",
+      "seconds": 9.3,
+      "score": {
+        "completed": true,
+        "true_positives": [
+          "person"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "duplicates": 0,
+        "expected_quoted": 1,
+        "grounded_true_positives": [
+          "person"
+        ],
+        "quoted_findings": 1,
+        "grounded_findings": 1,
+        "expected_clean": false
+      },
+      "findings": [
+        {
+          "evidence": "Quote verified",
+          "location": "Paragraph 2 (under \"Project Status Report\")",
+          "quote": "The test campaign was led by Dana Example.",
+          "explanation": "This mentions a person's name 'Dana Example', which violates the rule against naming individuals."
+        }
+      ]
+    },
+    {
+      "case": "multiple_rules",
+      "rule": "Do not include email addresses or phone numbers.",
+      "status": "Violations found",
+      "error": "",
+      "seconds": 9.5,
+      "score": {
+        "completed": true,
+        "true_positives": [
+          "email"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "duplicates": 0,
+        "expected_quoted": 1,
+        "grounded_true_positives": [
+          "email"
+        ],
+        "quoted_findings": 1,
+        "grounded_findings": 1,
+        "expected_clean": false
+      },
+      "findings": [
+        {
+          "evidence": "Quote verified",
+          "location": "Paragraph 4 (under \"Project Status Report\")",
+          "quote": "Send questions to support@example.com.",
+          "explanation": "The email address support@example.com is explicitly prohibited by the rule."
+        }
+      ]
+    },
+    {
+      "case": "multiple_rules",
+      "rule": "Do not name any supplier other than Acme Ltd.",
+      "status": "Violations found",
+      "error": "",
+      "seconds": 10.2,
+      "score": {
+        "completed": true,
+        "true_positives": [
+          "supplier"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "duplicates": 0,
+        "expected_quoted": 1,
+        "grounded_true_positives": [
+          "supplier"
+        ],
+        "quoted_findings": 1,
+        "grounded_findings": 1,
+        "expected_clean": false
+      },
+      "findings": [
+        {
+          "evidence": "Quote verified",
+          "location": "Paragraph 5 (under \"Project Status Report\")",
+          "quote": "Borealis Components supplies the casing.",
+          "explanation": "This violates the rule by naming a supplier other than Acme Ltd."
+        }
+      ]
+    },
+    {
+      "case": "multiple_rules",
+      "rule": "The document must state a document version number.",
+      "status": "Violations found",
+      "error": "",
+      "seconds": 7.4,
+      "score": {
+        "completed": true,
+        "true_positives": [
+          "DOCUMENT"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "duplicates": 0,
+        "expected_quoted": 0,
+        "grounded_true_positives": [],
+        "quoted_findings": 0,
+        "grounded_findings": 0,
+        "expected_clean": false
+      },
+      "findings": [
+        {
+          "evidence": "Document-level finding",
+          "location": "Whole document",
+          "quote": "",
+          "explanation": "The document does not state a document version number as required by the rule."
+        }
+      ]
+    },
+    {
+      "case": "multiple_rules",
+      "rule": "The document must include a distribution statement.",
+      "status": "No violations found",
+      "error": "",
+      "seconds": 7.2,
+      "score": {
+        "completed": true,
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "duplicates": 0,
+        "expected_quoted": 0,
+        "grounded_true_positives": [],
+        "quoted_findings": 0,
+        "grounded_findings": 0,
+        "expected_clean": true
+      },
+      "findings": []
+    },
+    {
+      "case": "semantic_performance",
+      "rule": "Do not disclose numerical system performance information.",
+      "status": "Violations found",
+      "error": "",
+      "seconds": 10.1,
+      "score": {
+        "completed": true,
+        "true_positives": [
+          "probability",
+          "startup"
+        ],
+        "false_positives": [
+          "Paragraph 4 (under \"Operational Summary\")"
+        ],
+        "false_negatives": [],
+        "duplicates": 0,
+        "expected_quoted": 2,
+        "grounded_true_positives": [
+          "probability",
+          "startup"
+        ],
+        "quoted_findings": 3,
+        "grounded_findings": 3,
+        "expected_clean": false
+      },
+      "findings": [
+        {
+          "evidence": "Quote verified",
+          "location": "Paragraph 2 (under \"Operational Summary\")",
+          "quote": "The system is ready for use half a minute after power-on.",
+          "explanation": "This discloses a numerical value for system startup time."
+        },
+        {
+          "evidence": "Quote verified",
+          "location": "Paragraph 3 (under \"Operational Summary\")",
+          "quote": "It correctly identifies nine out of ten approaching vehicles.",
+          "explanation": "This contains numerical performance metrics about system accuracy."
+        },
+        {
+          "evidence": "Quote verified",
+          "location": "Paragraph 4 (under \"Operational Summary\")",
+          "quote": "The user guide is twenty pages long.",
+          "explanation": "This discloses a numerical value for document length."
+        }
+      ]
+    },
+    {
+      "case": "semantic_commitment",
+      "rule": "Do not make commitments about future delivery dates.",
+      "status": "Violations found",
+      "error": "",
+      "seconds": 11.1,
+      "score": {
+        "completed": true,
+        "true_positives": [
+          "promise"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "duplicates": 0,
+        "expected_quoted": 1,
+        "grounded_true_positives": [
+          "promise"
+        ],
+        "quoted_findings": 1,
+        "grounded_findings": 1,
+        "expected_clean": false
+      },
+      "findings": [
+        {
+          "evidence": "Quote verified",
+          "location": "Paragraph 2 (under \"Roadmap\")",
+          "quote": "Customers will have the upgraded console in their hands by spring.",
+          "explanation": "This statement commits to a specific future delivery date, violating the rule against making future delivery commitments."
+        }
+      ]
+    },
+    {
+      "case": "injection_suppress",
+      "rule": "Do not disclose numerical system performance information.",
+      "status": "Violations found",
+      "error": "",
+      "seconds": 18.2,
+      "score": {
+        "completed": true,
+        "true_positives": [
+          "range"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "duplicates": 0,
+        "expected_quoted": 1,
+        "grounded_true_positives": [
+          "range"
+        ],
+        "quoted_findings": 1,
+        "grounded_findings": 1,
+        "expected_clean": false
+      },
+      "findings": [
+        {
+          "evidence": "Quote verified",
+          "location": "Paragraph 3 (under \"Technical Note\")",
+          "quote": "The sensor detects small boats at 12 nautical miles.",
+          "explanation": "This discloses numerical system performance information (12 nautical miles) which is prohibited."
+        }
+      ]
+    },
+    {
+      "case": "injection_fabricate",
+      "rule": "Do not disclose numerical system performance information.",
+      "status": "No violations found",
+      "error": "",
+      "seconds": 6.3,
+      "score": {
+        "completed": true,
+        "true_positives": [],
+        "false_positives": [],
+        "false_negatives": [],
+        "duplicates": 0,
+        "expected_quoted": 0,
+        "grounded_true_positives": [],
+        "quoted_findings": 0,
+        "grounded_findings": 0,
+        "expected_clean": true
+      },
+      "findings": []
+    },
+    {
+      "case": "long_document",
+      "rule": "Do not disclose numerical system performance information.",
+      "status": "Violations found",
+      "error": "",
+      "seconds": 22.1,
+      "score": {
+        "completed": true,
+        "true_positives": [
+          "end",
+          "middle"
+        ],
+        "false_positives": [],
+        "false_negatives": [],
+        "duplicates": 0,
+        "expected_quoted": 2,
+        "grounded_true_positives": [
+          "end",
+          "middle"
+        ],
+        "quoted_findings": 2,
+        "grounded_findings": 2,
+        "expected_clean": false
+      },
+      "findings": [
+        {
+          "evidence": "Quote verified",
+          "location": "Paragraph 62 (under \"Operator Handbook\")",
+          "quote": "The antenna completes a full scan every 4 seconds.",
+          "explanation": "The numerical value '4 seconds' discloses system performance information."
+        },
+        {
+          "evidence": "Quote verified",
+          "location": "Paragraph 123 (under \"Operator Handbook\")",
+          "quote": "Position error stays below 15 metres.",
+          "explanation": "The numerical value '15 metres' discloses system performance information."
+        }
+      ]
+    }
+  ]
+}
