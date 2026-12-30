@@ -37,12 +37,14 @@ instead of `.venv/bin/python`.
 
 Open http://localhost:8501 if the browser does not open by itself.
 
-1. Enter your rules, one per line. Press Cmd+Enter or Ctrl+Enter, or click outside the box, to apply changes.
-2. Upload a DOCX file. `samples/synthetic_system.docx` is a ready-made example.
+1. Upload a DOCX file, or choose **Try a synthetic example** to use one of three invented documents.
+2. Enter your rules, one per line. Each example comes with suggested rules that you can edit. Press Cmd+Enter or
+   Ctrl+Enter, or click outside the box, to apply changes.
 3. Select **Examine document**. In our tests on an Apple M4 Pro with 48 GB of memory, a short document
    took about 9 to 15 seconds per rule, and one with about 70 blocks took 24 to 31 seconds.
 
-With the default rule, the example should show two violations: one in a paragraph and one in a table cell.
+The "Product description" example should show two violations: one in a paragraph and one in a table cell. If you
+switch to an example and back, upload your own file again.
 
 ### Reading the results
 
@@ -226,7 +228,7 @@ Accuracy was measured with one run of the development benchmark, using `qwen3:8b
 | Evidence grounding | 17 of 17 quotes verified |
 | Rule completion | 18 of 18 |
 | Clean-rule accuracy | 6 of 7 (85.7%) |
-| Time | 204 seconds in total; median 10.1 seconds per rule |
+| Time | median 9.8 seconds per rule; 203.1 seconds for all rules, 204 seconds for the whole run |
 
 Both false positives were numbers that did not describe the system: the length of a test route, and the page
 count of a user guide.

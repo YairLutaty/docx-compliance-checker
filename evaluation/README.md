@@ -90,7 +90,8 @@ Raw output: [`results/dev_baseline_467977b_qwen3-8b.json`](results/dev_baseline_
 | Evidence grounding | 1.000 (17 of 17) |
 | Rule completion | 1.000 (18 of 18) |
 | Clean-rule accuracy | 0.857 (6 of 7) |
-| Runtime | 204 s; per rule 5.7 to 24.7 s, median 10.1 s |
+| Rule durations | 5.7 to 24.7 s, median 9.8 s, sum 203.1 s (from the raw output) |
+| Whole run | 204 s, measured with the system clock around the command and not stored in the raw output |
 
 Both false positives were numbers unrelated to what the system can do, in text that also discussed performance:
 
